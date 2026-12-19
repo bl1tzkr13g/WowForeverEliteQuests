@@ -95,7 +95,7 @@ local function makeIndex()
  for _,zone in ipairs(ns.zoneCatalog or {}) do data[zone]={} end
  local s=(search:GetText() or ""):lower():gsub("^%s+",""):gsub("%s+$","")
  for _,r in ipairs(ns.records) do
-  if match(r,s) then
+  if ns.IsConfirmedElite and ns.IsConfirmedElite(r) and match(r,s) then
    data[r.zone]=data[r.zone] or {}
    data[r.zone][r.subzone]=data[r.zone][r.subzone] or {}
    table.insert(data[r.zone][r.subzone],r)
