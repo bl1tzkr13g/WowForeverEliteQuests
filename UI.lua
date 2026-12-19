@@ -137,15 +137,30 @@ refresh=function()
   for _,r in ipairs(idx[selectedZone][selectedArea]) do
    local b=createRow(questsContent,questButtons,354,116,qy)
    local status=ns.Status(r)
-   local pickup=string.format("%s — %s (%.1f, %.1f)",r.giver or "Unknown",r.pickup or "Unknown",r.gx or 0,r.gy or 0)
-   local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%d Elite / min %d]|r\n|cff9bdbbc%s|r\nGet: %s\nObjective: %s (~%.1f, %.1f)",r.name,r.level or 0,r.min or 1,status,pickup,r.subzone,r.x or 0,r.y or 0)
-   if r.prereq then msg=msg.."\nPrereq: "..r.prereq end
-   b.label:SetText(msg)
+   local function pos(x,y)
+    if type(x)=="number" and type(y)=="number" then return string.format("%.1f, %.1f",x,y) end
+    return "coordinates unverified"
+   end
+   local pickup=(r.giver or "Unknown").." — "..(r.pickup or "Unknown").." ("..pos(r.gx,r.gy)..")"
+   local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%d Elite / min %d]|r\\n|cff9bdbbc%s|r\\nGet: %s\\nObjective: %s (%s)",r.name,r.level or 0,r.min or 1,status,pickup,r.subzone,pos(r.x,r.y))
+   local chain=ns.ChainFor and ns.ChainFor(r.id) or {}
+   if #chain>1 then
+    msg=msg.."\\n|cffffd477Required chain ("..(#chain-1).." prerequisites):|r"
+    for i,step in ipairs(chain) do
+     local state=ns.Status(step)
+     local tag=i==#chain and " [ELITE]" or " [prerequisite]"
+     msg=msg.."\\n"..i..". "..step.name..tag.." — "..state
+    end
+   elseif r.prereq then
+    msg=msg.."\\nPrerequisites not fully verified: "..r.prereq
+   end
+   local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0))
+   b:SetHeight(height)
    b:SetScript("OnClick",function()
     if IsShiftKeyDown() then ns.OpenMap(r,false) else ns.OpenMap(r,true) end
     if r.notes then print("|cffffcc66Elite Quests:|r "..r.notes) end
    end)
-   qy=qy+119
+   qy=qy+height+4
   end
  end
  if qy==0 then\n  local b=createRow(questsContent,questButtons,354,75,0)\n  b.label:SetText("No indexed elite quests here yet.\\nThe full 1-60 catalog is still being verified.")\n  b:SetScript("OnClick",nil)\n end\n questsContent:SetHeight(math.max(406,qy))
