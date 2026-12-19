@@ -10,5 +10,6 @@ ZoneCatalog.lua
 Candidates.lua
 Zones/Durotar.lua
 EliteIndexBatch.lua
+EliteOnly.lua
 UI.lua
 Minimap.lua
