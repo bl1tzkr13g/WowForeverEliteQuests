@@ -34,7 +34,7 @@ local function updateDrag()
  local scale=Minimap:GetEffectiveScale()
  local cx,cy=Minimap:GetCenter()
  local dx,dy=x/scale-cx,y/scale-cy
- settings().angle=math.deg(math.atan2 and math.atan2(dy,dx) or math.atan(dy,dx))
+ settings().angle=math.deg(math.atan2(dy,dx))
  position()
 end
 launcher:SetScript("OnDragStart",function(self)
