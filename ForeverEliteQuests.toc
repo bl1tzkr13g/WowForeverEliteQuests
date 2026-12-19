@@ -8,5 +8,6 @@ Data.lua
 Core.lua
 ZoneCatalog.lua
 Candidates.lua
+Zones/Durotar.lua
 UI.lua
 Minimap.lua
