@@ -1,0 +1,31 @@
+local _, ns = ...
+-- Arathi Highlands (19) and Hillsbrad Foothills (7) WoW Forever Elite-listed quests.
+-- Objective groupings are curated; coordinates are shown only when matched to NPC spawn.
+ns.AddRecords({
+ {id=639,name="Sigil of Strom",level=37,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=682,name="Stromgarde Badges",level=37,min=30,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Captain Nials",pickup="Arathi Highlands",gx=45.8,gy=47.6,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=695,name="An Apprentice's Enchantment",level=39,min=30,zone="Arathi Highlands",subzone="Refuge Pointe / Trelane chain",giver="Apprentice Kryten",pickup="Arathi Highlands",gx=46.2,gy=47.8,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=696,name="Attack on the Tower",level=39,min=30,zone="Arathi Highlands",subzone="Tower of Arathor",giver="Skuerto",pickup="Arathi Highlands",gx=46.7,gy=47,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=92867,name="Ground to Keep",level=39,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Groundskeeper Lomar",pickup="Arathi Highlands",gx=27,gy=57.2,x=17.5,y=68.4,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=697,name="Malin's Request",level=39,min=30,zone="Arathi Highlands",subzone="Refuge Pointe / Stormwind delivery",giver="Skuerto",pickup="Arathi Highlands",gx=46.7,gy=47,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=694,name="Trelane's Defenses",level=39,min=30,zone="Arathi Highlands",subzone="Boulderfist Hall",giver="Skuerto",pickup="Arathi Highlands",gx=46.7,gy=47,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=684,name="WANTED: Marez Cowl",level=39,min=30,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Unknown",pickup="Pickup location needs confirmation",source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=679,name="Call to Arms",level=40,min=30,zone="Arathi Highlands",subzone="Boulderfist Hall",giver="Drum Fel",pickup="Arathi Highlands",gx=74.2,gy=33.9,x=18.7,y=66.5,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=673,name="Foul Magics",level=40,min=35,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Tor'gan",pickup="Arathi Highlands",gx=74.7,gy=36.3,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=640,name="The Broken Sigil",level=40,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=680,name="The Real Threat",level=40,min=30,zone="Arathi Highlands",subzone="Boulderfist Hall",giver="Korin Fel",pickup="Arathi Highlands",gx=74,gy=33.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=685,name="WANTED: Otto and Falconcrest",level=40,min=30,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Unknown",pickup="Pickup location needs confirmation",source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=643,name="Sigil of Arathor",level=41,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=652,name="Breaking the Keystone",level=42,min=30,zone="Arathi Highlands",subzone="Arathi Highlands — Fozruk",giver="Unknown",pickup="Pickup location needs confirmation",source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=644,name="Sigil of Trollbane",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=645,name="Trol'kalar",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=646,name="Trol'kalar",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Unknown",pickup="Pickup location needs confirmation",source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=656,name="Summoning the Princess",level=50,min=30,zone="Arathi Highlands",subzone="Shards of Myzrael",giver="Theldurin the Lost",pickup="Pickup location needs confirmation",gx=51.4,gy=76.9,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=541,name="Battle of Hillsbrad",level=30,min=19,zone="Hillsbrad Foothills",subzone="Hillsbrad Fields / Southshore",giver="High Executor Darthalia",pickup="Hillsbrad Foothills",gx=62.3,gy=20.5,x=69,y=78.2,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=517,name="Elixir of Agony",level=30,min=24,zone="Hillsbrad Foothills",subzone="Tarren Mill / Hillsbrad Fields",giver="Apothecary Lydon",pickup="Hillsbrad Foothills",gx=61.4,gy=19.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=547,name="Humbert's Sword",level=30,min=26,zone="Hillsbrad Foothills",subzone="Dun Garok",giver="Deathguard Humbert",pickup="Hillsbrad Foothills",gx=62.8,gy=20.2,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=540,name="Preserving Knowledge",level=38,min=20,zone="Hillsbrad Foothills",subzone="Alterac Ruins / Hillsbrad route",giver="Loremaster Dibbs",pickup="Hillsbrad Foothills",gx=50.6,gy=57.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=518,name="The Crown of Will",level=39,min=34,zone="Hillsbrad Foothills",subzone="Alterac Ruins",giver="Melisara",pickup="Hillsbrad Foothills",gx=62.6,gy=20.7,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=519,name="The Crown of Will",level=41,min=34,zone="Hillsbrad Foothills",subzone="Alterac Ruins",giver="Melisara",pickup="Hillsbrad Foothills",gx=62.6,gy=20.7,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+ {id=520,name="The Crown of Will",level=43,min=34,zone="Hillsbrad Foothills",subzone="Alterac Ruins",giver="Melisara",pickup="Hillsbrad Foothills",gx=62.6,gy=20.7,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
+})
