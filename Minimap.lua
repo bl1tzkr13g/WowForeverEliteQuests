@@ -1,72 +1,91 @@
 local addonName, ns = ...
--- Standalone minimap launcher; does not require LibDBIcon.
+-- Self-contained minimap launcher; no external libraries required.
 local launcher = CreateFrame("Button", "ForeverEliteQuestsMinimapButton", Minimap)
-launcher:SetSize(31,31)
-launcher:SetFrameStrata("MEDIUM")
-launcher:SetFrameLevel(8)
-launcher:RegisterForClicks("LeftButtonUp","RightButtonUp")
+launcher:SetSize(32, 32)
+launcher:SetFrameStrata("HIGH")
+launcher:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 20)
+launcher:EnableMouse(true)
+launcher:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 launcher:RegisterForDrag("LeftButton")
-launcher:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-local bg=launcher:CreateTexture(nil,"BACKGROUND")
-bg:SetSize(20,20)
-bg:SetPoint("CENTER",0,0)
-bg:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
-local icon=launcher:CreateTexture(nil,"ARTWORK")
-icon:SetSize(19,19)
-icon:SetPoint("CENTER",0,0)
+launcher:SetClampedToScreen(true)
+
+local background = launcher:CreateTexture(nil, "BACKGROUND")
+background:SetAllPoints()
+background:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+local icon = launcher:CreateTexture(nil, "ARTWORK")
+icon:SetSize(22,22)
+icon:SetPoint("CENTER")
 icon:SetTexture("Interface\\Icons\\Ability_Warrior_Charge")
-local border=launcher:CreateTexture(nil,"OVERLAY")
-border:SetSize(60,60)
-border:SetPoint("CENTER",0,0)
-border:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Elite")\nborder:SetTexCoord(0,0.5,0,1)
+local ring = launcher:CreateTexture(nil, "OVERLAY")
+ring:SetSize(52,52)
+ring:SetPoint("CENTER")
+ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+launcher:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+
 local function settings()
- ForeverEliteQuestsDB=ForeverEliteQuestsDB or {}
- ForeverEliteQuestsDB.minimap=ForeverEliteQuestsDB.minimap or {}
+ ForeverEliteQuestsDB = ForeverEliteQuestsDB or {}
+ ForeverEliteQuestsDB.minimap = ForeverEliteQuestsDB.minimap or {}
  return ForeverEliteQuestsDB.minimap
 end
-local function position()
- local degrees=math.rad(settings().angle or 215)
+local function place()
+ local angle = math.rad(tonumber(settings().angle) or 140)
  launcher:ClearAllPoints()
- launcher:SetPoint("CENTER",Minimap,"CENTER",math.cos(degrees)*80,math.sin(degrees)*80)
+ launcher:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle)*94, math.sin(angle)*94)
+ launcher:Show()
 end
-local function updateDrag()
+local function angleForCursor()
  local x,y=GetCursorPosition()
  local scale=Minimap:GetEffectiveScale()
  local cx,cy=Minimap:GetCenter()
  local dx,dy=x/scale-cx,y/scale-cy
- settings().angle=math.deg(math.atan2(dy,dx))
- position()
+ -- WoW's Lua provides math.atan2, but avoid relying on it on other clients.
+ if math.atan2 then return math.deg(math.atan2(dy,dx)) end
+ if dx==0 then return dy>=0 and 90 or 270 end
+ local a=math.deg(math.atan(dy/dx))
+ if dx<0 then a=a+180 end
+ return a
 end
 launcher:SetScript("OnDragStart",function(self)
- self.dragging=true
- self:SetScript("OnUpdate",updateDrag)
+ if settings().locked then return end
+ self:SetScript("OnUpdate",function()
+  settings().angle=angleForCursor()
+  place()
+ end)
 end)
 launcher:SetScript("OnDragStop",function(self)
- self.dragging=false
  self:SetScript("OnUpdate",nil)
- position()
+ place()
 end)
 launcher:SetScript("OnClick",function(_,button)
  if button=="LeftButton" then
   if ns.Toggle then ns.Toggle() end
- elseif button=="RightButton" then
-  local db=settings()
-  db.locked=not db.locked
-  print("|cffffcc66Forever Elite Quests:|r minimap button "..(db.locked and "locked" or "unlocked"))
+ else
+  settings().locked=not settings().locked
+  print("|cffffcc66Forever Elite Quests:|r button "..(settings().locked and "locked" or "unlocked"))
  end
 end)
 launcher:SetScript("OnEnter",function(self)
  GameTooltip:SetOwner(self,"ANCHOR_LEFT")
  GameTooltip:AddLine("Forever Elite Quests",1,.8,.3)
  GameTooltip:AddLine("Left-click: open / close",1,1,1)
- GameTooltip:AddLine("Right-click: lock / unlock position",.8,.8,.8)
- GameTooltip:AddLine("Drag: move around minimap",.8,.8,.8)
+ GameTooltip:AddLine("Drag: move icon",.8,.8,.8)
+ GameTooltip:AddLine("Right-click: lock / unlock",.8,.8,.8)
  GameTooltip:Show()
 end)
-launcher:SetScript("OnLeave",function()GameTooltip:Hide()end)
-launcher:HookScript("OnDragStart",function(self)
- if settings().locked then self:SetScript("OnUpdate",nil) end
+launcher:SetScript("OnLeave",function() GameTooltip:Hide() end)
+
+SLASH_FOREVERELITEMAP1="/elitemap"
+SlashCmdList.FOREVERELITEMAP=function(msg)
+ local db=settings()
+ if msg=="reset" then db.angle=140;db.locked=false end
+ if msg=="hide" then launcher:Hide();print("Elite Quests minimap icon hidden until reload.");return end
+ place()
+ print("|cffffcc66Forever Elite Quests:|r minimap icon shown at angle "..tostring(db.angle or 140))
+end
+local f=CreateFrame("Frame")
+f:RegisterEvent("PLAYER_LOGIN")
+f:SetScript("OnEvent",function()
+ place()
+ print("|cffffcc66Forever Elite Quests:|r minimap launcher ready (/elitemap reset)")
 end)
-local events=CreateFrame("Frame")
-events:RegisterEvent("PLAYER_LOGIN")
-events:SetScript("OnEvent",function()position()end)
+place()
