@@ -9,25 +9,33 @@ launcher:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 launcher:RegisterForDrag("LeftButton")
 launcher:SetClampedToScreen(true)
 
-local background = launcher:CreateTexture(nil, "BACKGROUND")
-background:SetAllPoints()
-background:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+-- Use the same compass symbol as ForeverGuide, with a built-in fallback
+-- if ForeverGuide is not installed.
 local icon = launcher:CreateTexture(nil, "ARTWORK")
-icon:SetSize(22,22)
-icon:SetPoint("CENTER")
-icon:SetTexture("Interface\\Icons\\Ability_Warrior_Charge")
--- Gold elite dragon ornament: extends LEFT of the circular launcher,
--- like the elite dragon framing a unit portrait.
+icon:SetSize(23,23)
+icon:SetPoint("CENTER", -1, 1)
+local guideCompass = "Interface\\\\AddOns\\\\ForeverGuide\\\\Textures\\\\compass.tga"
+if GetAddOnInfo and GetAddOnInfo("ForeverGuide") then
+ icon:SetTexture(guideCompass)
+else
+ icon:SetTexture("Interface\\\\Icons\\\\INV_Misc_QuestionMark")
+end
+icon:SetTexCoord(.06,.94,.06,.94)
+
+-- The elite frame texture is a horizontal atlas: the RIGHT half contains
+-- the dragon ornament. Mirror that half horizontally so the dragon projects
+-- LEFT from the button rather than drawing the atlas' stray frame lines.
 local dragon = launcher:CreateTexture(nil, "OVERLAY")
-dragon:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Elite")
-dragon:SetSize(66, 66)
+dragon:SetTexture("Interface\\\\TargetingFrame\\\\UI-TargetingFrame-Elite")
+dragon:SetSize(68,68)
 dragon:SetPoint("CENTER", launcher, "CENTER", -16, 1)
-dragon:SetTexCoord(0, 0.5, 0, 1)
-local ring = launcher:CreateTexture(nil, "OVERLAY")
-ring:SetSize(52,52)
-ring:SetPoint("CENTER")
-ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-launcher:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+dragon:SetTexCoord(1,.5,0,1)
+-- Keep the icon legible and avoid a second giant minimap tracking border.
+local edge = launcher:CreateTexture(nil, "BORDER")
+edge:SetTexture("Interface\\\\Minimap\\\\MiniMap-TrackingBorder")
+edge:SetSize(46,46)
+edge:SetPoint("CENTER", launcher, "CENTER", -1, 1)
+launcher:SetHighlightTexture("Interface\\\\Minimap\\\\UI-Minimap-ZoomButton-Highlight")
 
 local function settings()
  ForeverEliteQuestsDB = ForeverEliteQuestsDB or {}
