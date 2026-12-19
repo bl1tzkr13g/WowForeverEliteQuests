@@ -11,5 +11,6 @@ Candidates.lua
 Zones/Durotar.lua
 EliteIndexBatch.lua
 EliteOnly.lua
+Chains.lua
 UI.lua
 Minimap.lua
