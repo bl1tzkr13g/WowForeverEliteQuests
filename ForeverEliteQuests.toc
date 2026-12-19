@@ -6,5 +6,7 @@
 ## SavedVariables: ForeverEliteQuestsDB
 Data.lua
 Core.lua
+ZoneCatalog.lua
+Candidates.lua
 UI.lua
 Minimap.lua
