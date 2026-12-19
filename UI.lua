@@ -163,7 +163,12 @@ refresh=function()
    qy=qy+height+4
   end
  end
- if qy==0 then\n  local b=createRow(questsContent,questButtons,354,75,0)\n  b.label:SetText("No indexed elite quests here yet.\\nThe full 1-60 catalog is still being verified.")\n  b:SetScript("OnClick",nil)\n end\n questsContent:SetHeight(math.max(406,qy))
+ if qy==0 then
+  local b=createRow(questsContent,questButtons,354,75,0)
+  b.label:SetText("No indexed elite quests here yet.\\nThe full 1-60 catalog is still being expanded.")
+  b:SetScript("OnClick",nil)
+ end
+ questsContent:SetHeight(math.max(406,qy))
 end
 search:SetScript("OnTextChanged",function()selectedZone=nil;selectedArea=nil;refresh()end)
 local event=CreateFrame("Frame")
