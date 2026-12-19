@@ -8,6 +8,7 @@ Data.lua
 Core.lua
 ZoneCatalog.lua
 Zones/ArathiHillsbrad.lua
+Zones/Barrens.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
