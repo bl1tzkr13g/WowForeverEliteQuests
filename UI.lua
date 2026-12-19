@@ -92,6 +92,7 @@ local function match(r,s)
 end
 local function makeIndex()
  local data={}
+ for _,zone in ipairs(ns.zoneCatalog or {}) do data[zone]={} end
  local s=(search:GetText() or ""):lower():gsub("^%s+",""):gsub("%s+$","")
  for _,r in ipairs(ns.records) do
   if match(r,s) then
@@ -147,7 +148,7 @@ refresh=function()
    qy=qy+119
   end
  end
- questsContent:SetHeight(math.max(406,qy))
+ if qy==0 then\n  local b=createRow(questsContent,questButtons,354,75,0)\n  b.label:SetText("No indexed elite quests here yet.\\nThe full 1-60 catalog is still being verified.")\n  b:SetScript("OnClick",nil)\n end\n questsContent:SetHeight(math.max(406,qy))
 end
 search:SetScript("OnTextChanged",function()selectedZone=nil;selectedArea=nil;refresh()end)
 local event=CreateFrame("Frame")
