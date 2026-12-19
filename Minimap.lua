@@ -16,9 +16,9 @@ icon:SetSize(19,19)
 icon:SetPoint("CENTER",0,0)
 icon:SetTexture("Interface\\Icons\\Ability_Warrior_Charge")
 local border=launcher:CreateTexture(nil,"OVERLAY")
-border:SetSize(53,53)
-border:SetPoint("TOPLEFT",0,0)
-border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+border:SetSize(60,60)
+border:SetPoint("CENTER",0,0)
+border:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Elite")\nborder:SetTexCoord(0,0.5,0,1)
 local function settings()
  ForeverEliteQuestsDB=ForeverEliteQuestsDB or {}
  ForeverEliteQuestsDB.minimap=ForeverEliteQuestsDB.minimap or {}
