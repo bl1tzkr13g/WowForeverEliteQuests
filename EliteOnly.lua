@@ -1,11 +1,64 @@
 local _, ns = ...
--- Only quest IDs independently checked as Type: Elite on WoW Forever sources.
--- Every other record stays in research files but is hidden from the live browser.
--- Do not infer quest type from elite creature rank, zone, or quest name.
-ns.confirmedEliteIDs = {
- [3962]=true, -- It's Dangerous to Go Alone
- [969]=true,  -- Luck Be With You
- [5121]=true, -- High Chief Winterfall
+-- Strict allowlist from WoW Forever Wowhead Type: Elite listing.
+-- Research candidates and elite-NPC-only quests remain hidden.
+ns.confirmedEliteIDs={
+ [208]=true,
+ [629]=true,
+ [656]=true,
+ [735]=true,
+ [736]=true,
+ [782]=true,
+ [793]=true,
+ [969]=true,
+ [1380]=true,
+ [1381]=true,
+ [2994]=true,
+ [3372]=true,
+ [3463]=true,
+ [3627]=true,
+ [3962]=true,
+ [4022]=true,
+ [4023]=true,
+ [4182]=true,
+ [4787]=true,
+ [5121]=true,
+ [5168]=true,
+ [5803]=true,
+ [5804]=true,
+ [5862]=true,
+ [5944]=true,
+ [6041]=true,
+ [6148]=true,
+ [6570]=true,
+ [7862]=true,
+ [8314]=true,
+ [8928]=true,
+ [89015]=true,
+ [91611]=true,
+ [91685]=true,
+ [92329]=true,
+ [92446]=true,
+ [92867]=true,
+ [93444]=true,
+ [94668]=true,
+ [94670]=true,
+ [94739]=true,
+ [94768]=true,
+ [94890]=true,
+ [94962]=true,
+ [94964]=true,
+ [94965]=true,
+ [95063]=true,
+ [95427]=true,
+ [95885]=true,
+ [95935]=true,
+ [95936]=true,
+ [96222]=true,
+ [96603]=true,
+ [97821]=true,
+ [98297]=true,
+ [98310]=true,
+ [98477]=true,
 }
 function ns.IsConfirmedElite(r)
  return type(r)=="table" and type(r.id)=="number" and ns.confirmedEliteIDs[r.id]==true
