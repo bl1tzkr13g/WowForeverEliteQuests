@@ -28,3 +28,14 @@ The 18 initial entries are user-supplied and not independently verified. Candida
 - `UI.lua` – searchable three-column browser
 
 No in-game client test has been completed.
+
+## Elite-only catalog build status (December 2026)
+
+- **57** WoW Forever Wowhead *Type: Elite* listing entries matched to QuestDB IDs, spanning **24** objective-zone/category groups; loaded from `WowheadElite.lua`.
+- **255** quest steps in the prerequisite graph, including normal quests required to reach listed Elite quests; loaded from `Chains.lua`.
+- The addon deliberately excludes unconfirmed research candidates from the visible Elite list.
+- Some coordinates and objective-zone assignments are inferred from the first target NPC spawn or the quest category; these are **not guaranteed objective coordinates**.
+- This is **not a complete import of all 351 Wowhead Elite listing records**. The listing includes event, class, dungeon, and other quest categories; further source reconciliation is needed before calling the outdoor level 1–60 catalog complete.
+- No in-game verification has been performed.
+
+Sources: [WoW Forever Wowhead Elite quests](https://www.wowhead.com/forever/quests/type:1) and [ForeverGuide quest data](https://github.com/prezus/ForeverGuide).
