@@ -23,6 +23,14 @@ ns.records = {
 }
 function ns.AddRecords(extra)
  for _, r in ipairs(extra or {}) do
-  if type(r)=="table" and r.zone and r.subzone and r.name then ns.records[#ns.records+1]=r end
+  if type(r)=="table" and r.zone and r.subzone and r.name then
+   local duplicate=false
+   if r.id then
+    for _, existing in ipairs(ns.records) do
+     if existing.id == r.id then duplicate=true;break end
+    end
+   end
+   if not duplicate then ns.records[#ns.records+1]=r end
+  end
  end
 end
