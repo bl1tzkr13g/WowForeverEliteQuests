@@ -16,6 +16,13 @@ local icon = launcher:CreateTexture(nil, "ARTWORK")
 icon:SetSize(22,22)
 icon:SetPoint("CENTER")
 icon:SetTexture("Interface\\Icons\\Ability_Warrior_Charge")
+-- Gold elite dragon ornament: extends LEFT of the circular launcher,
+-- like the elite dragon framing a unit portrait.
+local dragon = launcher:CreateTexture(nil, "OVERLAY")
+dragon:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Elite")
+dragon:SetSize(66, 66)
+dragon:SetPoint("CENTER", launcher, "CENTER", -16, 1)
+dragon:SetTexCoord(0, 0.5, 0, 1)
 local ring = launcher:CreateTexture(nil, "OVERLAY")
 ring:SetSize(52,52)
 ring:SetPoint("CENTER")
