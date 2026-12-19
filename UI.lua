@@ -34,24 +34,35 @@ search:SetAutoFocus(false)
 search:SetText("")
 local hint=font(root,332,-80,11,{.67,.71,.75})
 hint:SetText("Search names, zones, quest givers")
-local zonesFrame=CreateFrame("ScrollFrame",nil,root,"UIPanelScrollFrameTemplate")
+local zonesFrame=CreateFrame("ScrollFrame",nil,root)
 zonesFrame:SetPoint("TOPLEFT",18,-111)
 zonesFrame:SetSize(190,406)
 local zonesContent=CreateFrame("Frame",nil,zonesFrame)
 zonesContent:SetSize(167,406)
 zonesFrame:SetScrollChild(zonesContent)
-local areasFrame=CreateFrame("ScrollFrame",nil,root,"UIPanelScrollFrameTemplate")
+local areasFrame=CreateFrame("ScrollFrame",nil,root)
 areasFrame:SetPoint("TOPLEFT",219,-111)
 areasFrame:SetSize(208,406)
 local areasContent=CreateFrame("Frame",nil,areasFrame)
 areasContent:SetSize(185,406)
 areasFrame:SetScrollChild(areasContent)
-local questsFrame=CreateFrame("ScrollFrame",nil,root,"UIPanelScrollFrameTemplate")
+local questsFrame=CreateFrame("ScrollFrame",nil,root)
 questsFrame:SetPoint("TOPLEFT",443,-111)
 questsFrame:SetSize(385,406)
 local questsContent=CreateFrame("Frame",nil,questsFrame)
 questsContent:SetSize(360,406)
 questsFrame:SetScrollChild(questsContent)
+-- Wheel-scrolling without the default template's oversized arrows and tracks.
+local function wheel(frame,content)
+ frame:EnableMouseWheel(true)
+ frame:SetScript("OnMouseWheel",function(self,delta)
+  local maxScroll=math.max(0,content:GetHeight()-self:GetHeight())
+  self:SetVerticalScroll(math.max(0,math.min(maxScroll,self:GetVerticalScroll()-delta*52)))
+ end)
+end
+wheel(zonesFrame,zonesContent)
+wheel(areasFrame,areasContent)
+wheel(questsFrame,questsContent)
 local footer=font(root,19,-532,11,{.75,.7,.58})
 footer:SetText("/elite to toggle  |  Select a quest to show pickup and objective coordinates")
 local zoneButtons,areaButtons,questButtons={},{},{}
@@ -142,17 +153,17 @@ refresh=function()
     return "coordinates unverified"
    end
    local pickup=(r.giver or "Unknown").." — "..(r.pickup or "Unknown").." ("..pos(r.gx,r.gy)..")"
-   local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%d Elite / min %d]|r\\n|cff9bdbbc%s|r\\nGet: %s\\nObjective: %s (%s)",r.name,r.level or 0,r.min or 1,status,pickup,r.subzone,pos(r.x,r.y))
+   local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%d Elite / min %d]|r\n|cff9bdbbc%s|r\nGet: %s\nObjective: %s (%s)",r.name,r.level or 0,r.min or 1,status,pickup,r.subzone,pos(r.x,r.y))
    local chain=ns.ChainFor and ns.ChainFor(r.id) or {}
    if #chain>1 then
-    msg=msg.."\\n|cffffd477Required chain ("..(#chain-1).." prerequisites):|r"
+    msg=msg.."\n|cffffd477Required chain ("..(#chain-1).." prerequisites):|r"
     for i,step in ipairs(chain) do
      local state=ns.Status(step)
      local tag=i==#chain and " [ELITE]" or " [prerequisite]"
-     msg=msg.."\\n"..i..". "..step.name..tag.." — "..state
+     msg=msg.."\n"..i..". "..step.name..tag.." — "..state
     end
    elseif r.prereq then
-    msg=msg.."\\nPrerequisites not fully verified: "..r.prereq
+    msg=msg.."\nPrerequisites not fully verified: "..r.prereq
    end
    local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0))
    b:SetHeight(height)
@@ -165,7 +176,7 @@ refresh=function()
  end
  if qy==0 then
   local b=createRow(questsContent,questButtons,354,75,0)
-  b.label:SetText("No indexed elite quests here yet.\\nThe full 1-60 catalog is still being expanded.")
+  b.label:SetText("No indexed elite quests here yet.\nThe full 1-60 catalog is still being expanded.")
   b:SetScript("OnClick",nil)
  end
  questsContent:SetHeight(math.max(406,qy))
