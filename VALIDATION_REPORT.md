@@ -20,6 +20,15 @@ This report distinguishes changes **actually made** from verification still requ
 - Corrected `Zones/BatchNextTwentyChains.lua` to preserve both Negolash source prerequisite IDs, add OOX-09/HL! and Bloodscalp Clan Heads prerequisites, and remove unsupported Twilight Council prerequisite assertions for 8332 and 8341. **Caution:** the UI chain graph still does not explicitly model AND/OR semantics of `pre` vs `pregroup`.
 - Added `.github/workflows/validate-database.yml` to run the validator on pushes and PRs and upload its JSON report. **No workflow run was returned for the inspected commits**; therefore the automated test has not been verified as executing successfully. Check GitHub Actions settings and workflow run history.
 
+### Expanded complete zone-file ID/name comparison (December 20)
+
+- Compared **217 quest records** across the **41 loaded zone files** (including the later-loaded Durotar file) to ForeverGuide QuestDB. All **217 quest IDs exist** in the upstream database.
+- Corrected **16 quest name strings** across eight zone files to match upstream quest titles while retaining separate quest IDs, faction variants and subzone notes. These included three Crown of Will stages, both faction versions of Final Death, both Last Barov and Araj\'s Scarab IDs, the alternate Negolash ID, and Durotar\'s Threat from Below.
+- One additional comparison case, **WANTED: Hogger (176)**, uses escaped quotes in the upstream serialized string. A naive quoted-name regular expression truncates it; the quest ID is present and this is **not** evidence of a wrong quest name.
+- Checked the **90 unique IDs** in `EliteOnly.lua` against upstream QuestDB; all 90 exist. **43 of these IDs carry `flags=8`** in that source, which is **not** proof of official Elite classification. Official Elite status remains unverified at the individual-ID level.
+- GitHub Actions workflow is committed but has not returned an execution record via available workflow-run queries. **No successful CI run is claimed.**
+- The 217-record check covers the zone-file quest records, **not** the separate `Candidates.lua`, `EliteIndexBatch.lua`, `WowheadElite.lua` datasets, seed entries without IDs in `Data.lua`, or a complete in-game objective/coordinate audit.
+
 ### Data quality findings requiring additional evidence
 
 - **Official Elite status:** The allowlist originates from earlier Forever quest-index research; not all entries have independently retained primary-source evidence. The UI intentionally calls them **Elite-listed**, not source-certified.
