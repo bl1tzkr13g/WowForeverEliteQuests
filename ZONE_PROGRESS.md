@@ -51,21 +51,21 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 35 | Elsewhen | Skipped | nonstandard/instance category; review if outdoor evidence emerges |
 | 36 | Elwynn Forest | First pass committed — needs validation | 3 elite-NPC-related records: Hogger kill and 2 custom elite-drop delivery follow-ups; no multi-step prerequisite chains verified. |
 | 37 | Elwynn Forest (Blue Whelpling Inn Prototype) | Skipped | prototype map |
-| 38 | Emerald Forest | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 39 | Excavation Site - Bael Modan | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 40 | Excavation Site: Wetlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 41 | Felwood | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 42 | Feralas | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 43 | Gilneas | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 38 | Emerald Forest | None — unverified custom outdoor zone | No distinct physical elite objective established in inspected ForeverGuide quest/NPC records. |
+| 39 | Excavation Site - Bael Modan | Skipped — Barrens subarea | Bael Modan is a physical subarea of the Barrens; include qualifying objectives under The Barrens, not a duplicate zone. |
+| 40 | Excavation Site: Wetlands | Skipped — Wetlands subarea | Excavation-site objectives belong to Wetlands; no separate zone file. |
+| 41 | Felwood | First pass committed — needs validation | 1 outdoor elite-area candidate (A Husband's Last Battle); Shadow Hold interior objectives excluded; elite rank unverified. |
+| 42 | Feralas | First pass committed — needs validation | 6 records: 3 elite-NPC-associated (Ohk'zi, giants, Namida) and 3 outdoor encounter/escort candidates; 3 linked prerequisite groups. |
+| 43 | Gilneas | None — unverified outdoor quest data | No qualifying physical outdoor elite quest established in inspected QuestDB/NpcDB; distinct from Battle for Gilneas battleground. |
 | 44 | Gnomeregan | Skipped | dungeon |
 | 45 | Half-Pint Tavern | Skipped | interior |
-| 46 | Hillsbrad Foothills | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 47 | Hyjal Crater | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 46 | Hillsbrad Foothills | First pass committed — needs validation | 5 records: 1 elite-NPC Dun Garok objective, 4 candidate elite-area objectives; 2 linked prerequisite groups; Alterac objectives excluded. |
+| 47 | Hyjal Crater | Deferred — distinct subzone not established | Forever custom Hyjal quest records use Mount Hyjal map zone 616; no evidence ties a qualifying quest specifically to Hyjal Crater. Review under Mount Hyjal. |
 | 48 | Hyjal Summit | Skipped | raid |
 | 49 | Ironforge | Skipped | city |
 | 50 | Karazhan Crypts | Skipped | instance |
-| 51 | Krol'dok Stronghold | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 52 | Loch Modan | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 51 | Krol'dok Stronghold | None — unverified custom subarea | No qualifying outdoor elite quest established in inspected quest/NPC records; revisit if physical objective evidence emerges. |
+| 52 | Loch Modan | First pass committed — needs validation | 5 records: 3 elite-NPC-associated (Chok'sul, Ol' Sooty and its turn-in), 2 candidates; 1 linked prerequisite group. |
 | 53 | Manor Mistmantle | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 54 | Maraudon | Skipped | dungeon |
 | 55 | Molten Core | Skipped | raid |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Ten-location batch (Emerald Forest through Loch Modan): **4 outdoor parent zones committed** (Felwood 1, Feralas 6, Hillsbrad Foothills 5, Loch Modan 5), **17 records** total, of which 7 are elite-NPC-associated and 10 are elite-area candidates. **3 None** (Emerald Forest, Gilneas, Krol'dok Stronghold), **2 subareas skipped** (Bael Modan and Wetlands excavation sites), **1 deferred** (Hyjal Crater: objectives in Mount Hyjal map 616 cannot yet be assigned specifically to Crater). Prerequisite metadata added; rank, coordinates, and eligibility need validation. No instance/raid objectives intentionally included.
 - Next ten-location batch (Darkspear Islands through Elwynn Forest): **3 None/skipped locations** (Darkspear Islands, Deadwind Pass, Demon Fall Canyon subarea), **7 qualifying parent outdoor zones updated** (Desolace, Dun Morogh, Durotar, Duskwood, Dustwallow Marsh, Eastern Plaguelands, Elwynn Forest). **31 newly added records**, plus 2 existing Durotar records retained = **33 records** across those seven files. **19 elite-NPC-related records** (including noncombat contact and follow-up deliveries), **14 candidate/previously listed records**. Multi-step chain group counts are provisional, not comprehensive. Quest flags, custom encounter rank, and physical coordinates need further validation. Dungeon/raid quests excluded.
 - Five-zone batch (Badlands, Blackrock Mountain, Blasted Lands, Burning Steppes, Darkshore): 26 zone records committed, of which 9 reference elite-ranked NPC targets and 17 are candidate elite-area/escort records. Grark escort quest 4121 appears in two zones due to physical route, giving 25 distinct quest IDs. This is a first-pass audit, not a verified complete census. Blackmaw Hold skipped provisionally as interior/instance. Distinct prerequisite chain totals not independently counted for this batch.
 - Azshara: first-pass quest data committed, **3 elite-NPC quest records** (Hetaera 3510; Mammoth Shark faction variants 89015 and 91611), **6 additional elite-area candidates**, **4 multi-step chain groups** (Hetaera, Scepter/Neptulon, Spitelash, Rimtori). Official Elite flags have not been independently confirmed. Additional elite-ranked open-world NPCs exist without verified associated quests; exclude unverified quest links. Some candidates may be removed after in-game verification.
