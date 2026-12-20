@@ -2,6 +2,10 @@ local _, ns = ...
 -- Silverpine Forest: quests explicitly marked Elite on Wowhead Forever.
 -- Normal quests are represented in prerequisite chains, not as standalone Elite entries.
 ns.AddRecords({
+ {id=424,name="Arugal's Folly (Grimson the Pale)",zone="Silverpine Forest",subzone="Pyrewood Village",questType="eliteArea",notes="Kill Grimson the Pale; prerequisite Arugal's Folly (423), follow-up (99)."},
+ {id=435,name="Escorting Erland",zone="Silverpine Forest",subzone="Ivar Patch — northern road",questType="eliteArea",notes="Escort Erland outdoors; enemy rank unverified."},
+ {id=530,name="A Husband's Revenge",zone="Silverpine Forest",subzone="Pyrewood outskirts",questType="eliteArea",notes="Kill Valdred Moray; requires 441; target rank unverified."},
+
  {id=99,name="Arugal's Folly",level=15,min=9,zone="Silverpine Forest",subzone="Pyrewood Village",giver="Dalar Dawnweaver",pickup="The Sepulcher",gx=44.2,gy=39.8,faction="Horde",notes="Collect six Pyrewood Shackles. Prerequisites: Prove Your Worth and the preceding Arugal's Folly steps."},
  {id=450,name="A Recipe For Death",level=15,min=9,zone="Silverpine Forest",subzone="Pyrewood Village Inn",giver="Master Apothecary Faranell",pickup="Undercity",gx=48.8,gy=69.3,faction="Horde",notes="Collect Apothecary Berard's journal in the Pyrewood Village Inn and return it to Apothecary Renferrel at the Sepulcher. Pickup coordinates refer to Undercity, not Silverpine."},
  {id=452,name="Pyrewood Ambush",level=15,min=12,zone="Silverpine Forest",subzone="Pyrewood Village",giver="Deathstalker Faerleia",pickup="Pyrewood Village",gx=46.5,gy=74.4,x=46.5,y=74.4,faction="Horde",notes="Defend Deathstalker Faerleia against waves of the Pyrewood Council."},
