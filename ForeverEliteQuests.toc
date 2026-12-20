@@ -18,6 +18,12 @@ Zones/BlackrockMountain.lua
 Zones/BlastedLands.lua
 Zones/BurningSteppes.lua
 Zones/Darkshore.lua
+Zones/Desolace.lua
+Zones/DunMorogh.lua
+Zones/Duskwood.lua
+Zones/DustwallowMarsh.lua
+Zones/EasternPlaguelands.lua
+Zones/ElwynnForest.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -28,5 +34,6 @@ Zones/SilverpineChains.lua
 Zones/AlteracChains.lua
 Zones/AshenvaleChains.lua
 Zones/AzsharaChains.lua
+Zones/BatchNextTenChains.lua
 UI.lua
 Minimap.lua
