@@ -10,6 +10,7 @@ ZoneCatalog.lua
 Zones/ArathiHillsbrad.lua
 Zones/Barrens.lua
 Zones/Silverpine.lua
+Zones/AlteracMountains.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -17,5 +18,6 @@ EliteIndexBatch.lua
 EliteOnly.lua
 Chains.lua
 Zones/SilverpineChains.lua
+Zones/AlteracChains.lua
 UI.lua
 Minimap.lua
