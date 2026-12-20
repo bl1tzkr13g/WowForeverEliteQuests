@@ -19,7 +19,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 3 | Alterac Mountains | Audited — expanded | 5 official Elite; 5 additional elite-area quests; 7 prerequisite chain groups identified. Outdoor location audit expanded; coordinate and classification validation ongoing. |
 | 4 | Alterac Valley | Skipped | battleground |
 | 5 | Arathi Basin | Skipped | battleground |
-| 6 | Arathi Highlands | Existing / re-audit | Built earlier — needs audit under expanded scope |
+| 6 | Arathi Highlands | Audited — expanded | 16 previously Elite-listed outdoor objective records; 7 additional outdoor elite-area records; prerequisite chains retained in Chains.lua. Some classification/coordinates still require validation. |
 | 7 | Ashenvale | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 8 | Azshara | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 9 | Badlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Arathi Highlands: physical-objective expansion committed. 16 previously Elite-listed outdoor records and 7 additional elite-area records; quest chains already tracked in Chains.lua, with distinct chain-group total not yet independently validated. Removed Alterac Crown of Will duplicates and city-only delivery records from the Arathi/Hillsbrad source. No in-game testing yet.
 - Ahn'Qiraj: skipped (raid-only), 0 outdoor quests.
 - Alterac Mountains: expanded audit committed (zone data and chain steps). **5 officially Elite**, **5 additional elite-area quests**, **7 chain groups tracked** (Crushridge, Crown of Will, Durnholde/Perenolde, Assassin's Contract, Horde Baron Vardus, Dark Council, Rogue relics). Some objective coordinates and eligibility classifications require in-game confirmation; this is not a guarantee of exhaustive coverage.
 - Alcaz Prison: skipped as an instance; inspect outdoor Alcaz Isle quests when processing Dustwallow Marsh.
