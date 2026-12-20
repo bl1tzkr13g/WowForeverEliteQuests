@@ -1,6 +1,6 @@
 # Forever Elite Quests — Database Validation Report
 
-## Status: structural validation completed; source-level and in-game validation incomplete
+## Status: structural repairs committed; targeted upstream checks completed; full source-level and in-game validation incomplete
 
 This report distinguishes changes **actually made** from verification still required. Earlier zone-by-zone batches were **first-pass research**, not a full certified audit. In particular, `flags=8` in ForeverGuide is **not** evidence that a quest is officially marked Elite.
 
@@ -11,6 +11,14 @@ This report distinguishes changes **actually made** from verification still requ
 3. **Misleading UI:** All displayed entries were labeled `Elite`, including unverified `eliteArea` candidates and `eliteNPC` entries that are merely conversations or delivery follow-ups. UI now differentiates **Elite-listed (allowlist)**, **Elite NPC encounter (candidate)** and **Elite-area candidate**. Missing level data is displayed as `?` rather than level 0.
 4. **Duplicate allowlist entries:** Removed **six repeated lines** from `EliteOnly.lua` without changing the allowlist's set of IDs.
 5. **No repeatable audit:** Added `tools/validate_database.py` to check TOC paths, repeated quest ID+zone pairs, missing fields, level metadata, allowlist coverage, prerequisite metadata and optionally quest ID/name presence in local ForeverGuide QuestDB.
+
+### December 20 follow-up: source comparison and automation
+
+- Fetched and parsed the public ForeverGuide QuestDB (6,163 quest entries) and NpcDB (7,373 NPC entries).
+- Cross-checked 57 quest IDs from the most recent outdoor-zone batches against QuestDB: **all 57 IDs exist**. This does **not** prove that every name, NPC rank, spawn, objective, or quest type is correct.
+- Confirmed source prerequisite shapes for selected quests, including `pregroup={202,205}` on Mai\'Zoth (206), `pregroup={188,193,197}` on Big Game Hunter (208), `pre={615,8553}` on Facing Negolash (618/8554), `pre={485}` on OOX-09/HL! (836), and `pregroup={98245,98246}` on Death to the Dragonmaw (98291).
+- Corrected `Zones/BatchNextTwentyChains.lua` to preserve both Negolash source prerequisite IDs, add OOX-09/HL! and Bloodscalp Clan Heads prerequisites, and remove unsupported Twilight Council prerequisite assertions for 8332 and 8341. **Caution:** the UI chain graph still does not explicitly model AND/OR semantics of `pre` vs `pregroup`.
+- Added `.github/workflows/validate-database.yml` to run the validator on pushes and PRs and upload its JSON report. **No workflow run was returned for the inspected commits**; therefore the automated test has not been verified as executing successfully. Check GitHub Actions settings and workflow run history.
 
 ### Data quality findings requiring additional evidence
 
@@ -33,7 +41,7 @@ The script writes `VALIDATION_RESULTS.json` and exits nonzero if a referenced TO
 
 ### Remaining work before calling the database fully validated
 
-1. Run the validator against a checked-out repository and the current ForeverGuide data; resolve each finding.
+1. Verify GitHub Actions is enabled, run the new workflow or execute the validator in a checked-out repository against current ForeverGuide data, and resolve each finding.
 2. Independently verify official Elite flags against Forever-specific quest sources, quest by quest.
 3. Match actual `kill` targets to NPC ranks and outdoor spawn coordinates; classify combat vs dialogue vs delivery accurately.
 4. Audit physical objective zones and coordinates for all records, including older research batches.
