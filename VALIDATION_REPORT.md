@@ -1,0 +1,44 @@
+# Forever Elite Quests — Database Validation Report
+
+## Status: structural validation completed; source-level and in-game validation incomplete
+
+This report distinguishes changes **actually made** from verification still required. Earlier zone-by-zone batches were **first-pass research**, not a full certified audit. In particular, `flags=8` in ForeverGuide is **not** evidence that a quest is officially marked Elite.
+
+### Confirmed defects fixed
+
+1. **Broken TOC path:** `ForeverEliteQuests.toc` loaded `Zones/UnGoroCrater.lua` but the committed file is `Zones/Un'GoroCrater.lua`. Corrected the TOC entry.
+2. **Cross-zone data loss:** `ns.AddRecords` previously deduplicated by quest ID alone, dropping the second zone entry for multi-zone objectives (for example quest 4121, *Precarious Predicament*, in Blackrock Mountain and Burning Steppes). Deduplication now uses quest ID **and objective zone**.
+3. **Misleading UI:** All displayed entries were labeled `Elite`, including unverified `eliteArea` candidates and `eliteNPC` entries that are merely conversations or delivery follow-ups. UI now differentiates **Elite-listed (allowlist)**, **Elite NPC encounter (candidate)** and **Elite-area candidate**. Missing level data is displayed as `?` rather than level 0.
+4. **Duplicate allowlist entries:** Removed **six repeated lines** from `EliteOnly.lua` without changing the allowlist's set of IDs.
+5. **No repeatable audit:** Added `tools/validate_database.py` to check TOC paths, repeated quest ID+zone pairs, missing fields, level metadata, allowlist coverage, prerequisite metadata and optionally quest ID/name presence in local ForeverGuide QuestDB.
+
+### Data quality findings requiring additional evidence
+
+- **Official Elite status:** The allowlist originates from earlier Forever quest-index research; not all entries have independently retained primary-source evidence. The UI intentionally calls them **Elite-listed**, not source-certified.
+- **Physical objectives:** Many records have no `x/y` coordinates, and some older `EliteIndexBatch.lua` records explicitly state their zone is a *catalog category*, not a verified objective location. These must not be represented as geographically confirmed.
+- **Over-inclusive candidates:** Some records are reagent turn-ins, dialogue quests, item deliveries, ordinary escorts, or quests with rank-unverified named enemies. They remain candidates and must be reviewed for actual outdoor elite relevance.
+- **Prerequisite fidelity:** Several batch chain files use placeholders such as `Quest 1234`, and some source quests have `pregroup`, `breadcrumbs`, or alternate faction routes that are not faithfully modeled by a single `pre` link. The current chain graph is **not** certified complete.
+- **Forever-only content:** Zephras Isle and other custom locations require a separate current Forever quest/NPC dataset. The public ForeverGuide QuestDB alone does not establish completeness.
+- **Duplicates:** Repeated quest IDs across *different* objective zones may be valid. Duplicates within the *same* ID+zone should be audited for competing records and source quality.
+- **In-game runtime:** No WoW Forever client was available for a live addon load, quest-log API test, or objective-coordinate inspection. A static code inspection is not a substitute for this.
+
+### Running the validator
+
+```bash
+python3 tools/validate_database.py
+python3 tools/validate_database.py --source-dir /path/to/ForeverGuide/Data
+```
+
+The script writes `VALIDATION_RESULTS.json` and exits nonzero if a referenced TOC file or required supplied upstream file is missing. Its counts are **not** a certification of objective rank or official Elite quest flags.
+
+### Remaining work before calling the database fully validated
+
+1. Run the validator against a checked-out repository and the current ForeverGuide data; resolve each finding.
+2. Independently verify official Elite flags against Forever-specific quest sources, quest by quest.
+3. Match actual `kill` targets to NPC ranks and outdoor spawn coordinates; classify combat vs dialogue vs delivery accurately.
+4. Audit physical objective zones and coordinates for all records, including older research batches.
+5. Rebuild chain groups from exact `pre`, `pregroup`, `breadcrumbs`, `next`, and faction alternatives.
+6. Review custom Forever zones, especially Zephras Isle, against a dedicated current dataset.
+7. Test the addon in the target WoW Forever client and confirm no Lua errors, broken quest lists, or map/pickup issues.
+
+**Conclusion:** Structural defects were repaired, and repeatable validation tooling was committed. **A complete source-level and in-game database validation has not yet been performed**, so the database should still be considered provisional.
