@@ -1,0 +1,149 @@
+# Forever Elite Quests — Master Zone Progress Tracker
+
+Source: user-provided ordered list, deduplicated. **125 unique entries**.
+
+## Scope
+- Classify each quest by **physical outdoor objective/elite encounter**, never by quest giver or database zone.
+- Include official Elite quests, normal quests requiring elite NPCs, and quests with objectives inside elite-heavy outdoor areas.
+- Include prerequisite chains leading to qualifying quests. Report **distinct chains**, not number of steps.
+- Exclude dungeon/raid interiors, battlegrounds, cities, and test maps. Where a named subarea is outdoor, classify it with its actual parent outdoor zone.
+- **Pending** means not audited; **Existing / re-audit** means earlier GitHub work exists but does not establish complete coverage; **Skipped** is excluded by scope.
+- Do not treat an unverified classification as proof that a custom WoW Forever location is instanced; revisit if contrary evidence is found.
+
+## Progress
+
+| # | Location | Status | Reason / next action |
+|---:|---|---|---|
+| 1 | Ahn'Qiraj | Skipped | raid instances only |
+| 2 | Alcaz Prison | Skipped | instanced prison/dungeon; outdoor Alcaz Isle objectives belong under Dustwallow Marsh |
+| 3 | Alterac Mountains | Existing / re-audit | Built — expanded first pass; needs comprehensive physical-location audit |
+| 4 | Alterac Valley | Skipped | battleground |
+| 5 | Arathi Basin | Skipped | battleground |
+| 6 | Arathi Highlands | Existing / re-audit | Built earlier — needs audit under expanded scope |
+| 7 | Ashenvale | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 8 | Azshara | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 9 | Badlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 10 | Battle for Gilneas | Skipped | battleground |
+| 11 | Blackfathom Deeps | Skipped | dungeon |
+| 12 | Blackmaw Hold | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 13 | Blackrock Depths | Skipped | dungeon |
+| 14 | Blackrock Mountain | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 15 | Blackrock Spire | Skipped | dungeon |
+| 16 | Blackwing Lair | Skipped | raid |
+| 17 | Blasted Lands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 18 | Burning Steppes | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 19 | Caverns of Time | Skipped | instance hub |
+| 20 | City of Dalaran | Skipped | city |
+| 21 | Crafting | Skipped | category, not a physical zone |
+| 22 | Darkshore | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 23 | Darkspear Islands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 24 | Darnassus | Skipped | city |
+| 25 | Deadwind Pass | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 26 | Deeprun Tram | Skipped | transport instance |
+| 27 | Demon Fall Canyon | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 28 | Desolace | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 29 | Dire Maul | Skipped | dungeon |
+| 30 | Dun Morogh | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 31 | Durotar | Existing / re-audit | Built earlier — needs audit under expanded scope |
+| 32 | Duskwood | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 33 | Dustwallow Marsh | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 34 | Eastern Plaguelands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 35 | Elsewhen | Skipped | nonstandard/instance category; review if outdoor evidence emerges |
+| 36 | Elwynn Forest | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 37 | Elwynn Forest (Blue Whelpling Inn Prototype) | Skipped | prototype map |
+| 38 | Emerald Forest | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 39 | Excavation Site - Bael Modan | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 40 | Excavation Site: Wetlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 41 | Felwood | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 42 | Feralas | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 43 | Gilneas | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 44 | Gnomeregan | Skipped | dungeon |
+| 45 | Half-Pint Tavern | Skipped | interior |
+| 46 | Hillsbrad Foothills | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 47 | Hyjal Crater | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 48 | Hyjal Summit | Skipped | raid |
+| 49 | Ironforge | Skipped | city |
+| 50 | Karazhan Crypts | Skipped | instance |
+| 51 | Krol'dok Stronghold | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 52 | Loch Modan | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 53 | Manor Mistmantle | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 54 | Maraudon | Skipped | dungeon |
+| 55 | Molten Core | Skipped | raid |
+| 56 | Moonglade | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 57 | Mount Hyjal | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 58 | Mulgore | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 59 | Naxxramas | Skipped | raid |
+| 60 | Onyxia's Lair | Skipped | raid |
+| 61 | Orgrimmar | Skipped | city |
+| 62 | Ragefire Chasm | Skipped | dungeon |
+| 63 | Razorfen Downs | Skipped | dungeon |
+| 64 | Razorfen Kraul | Skipped | dungeon |
+| 65 | Redridge Mountains | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 66 | Riverglades | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 67 | Ruins of Ahn'Qiraj | Skipped | raid |
+| 68 | Ruins of Gilneas | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 69 | Ruins of Lordaeron | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 70 | Scarlet Enclave | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 71 | Scarlet Monastery | Skipped | dungeon |
+| 72 | Scholomance | Skipped | dungeon |
+| 73 | Searing Gorge | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 74 | Shadow Hold | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 75 | Shadowfang Keep | Skipped | dungeon |
+| 76 | Shark-Infested Waters | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 77 | Shen'dralas | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 78 | Silithus | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 79 | Silverpine Forest | Existing / re-audit | Built earlier — needs audit under expanded scope |
+| 80 | Starfall Village | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 81 | Stonetalon Mountains | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 82 | Storm Cliffs | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 83 | Stormr's Test Map | Skipped | test map |
+| 84 | Stormwind City | Skipped | city |
+| 85 | Stranglethorn Vale | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 86 | Stratholme | Skipped | dungeon |
+| 87 | Sunken Temple | Skipped | dungeon |
+| 88 | Swamp of Sorrows | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 89 | Tanaris | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 90 | Teldrassil | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 91 | Temple of Ahn'Qiraj | Skipped | raid |
+| 92 | Test Dungeon | Skipped | test map |
+| 93 | The Barrens | Existing / re-audit | Built earlier — needs audit under expanded scope |
+| 94 | The Barrow Deeps | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 95 | The Burning of Andorhal | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 96 | The Crystal Vale | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 97 | The Deadmines | Skipped | dungeon |
+| 98 | The Drowned City | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 99 | The Great Sea | Skipped | open water, not a discrete questing zone; objectives assigned to shore zone |
+| 100 | The Hall of Thanes | Skipped | interior |
+| 101 | The Hinterlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 102 | The Scarab Dais | Skipped | raid-associated subarea; outdoor objectives assigned to Silithus |
+| 103 | The Shaper's Terrace | Skipped | subarea; objectives assigned to Un'Goro Crater |
+| 104 | The Stockade | Skipped | dungeon |
+| 105 | The Tainted Scar | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 106 | The Temple of Atal'Hakkar | Skipped | dungeon |
+| 107 | The Veiled Sea | Skipped | open water, not a discrete questing zone |
+| 108 | Thousand Needles | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 109 | Thunder Bluff | Skipped | city |
+| 110 | Tirisfal Glades | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 111 | Tyler's Test Map (Desolace) | Skipped | test map |
+| 112 | Uldaman | Skipped | dungeon |
+| 113 | Un'Goro Crater | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 114 | Undercity | Skipped | city |
+| 115 | Unused | Skipped | unused map |
+| 116 | Wailing Caverns | Skipped | dungeon |
+| 117 | Warsong Gulch | Skipped | battleground |
+| 118 | Western Plaguelands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 119 | Westfall | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 120 | Wetlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 121 | Whelgar's Excavation Site | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 122 | Winterspring | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 123 | Zephras Isle | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 124 | Zul'Farrak | Skipped | dungeon |
+| 125 | Zul'Gurub | Skipped | raid |
+
+## Completed zone reports
+- Ahn'Qiraj: skipped (raid-only), 0 outdoor quests.
+- Alterac Mountains: earlier first pass committed, **not yet exhaustive** under expanded elite-NPC and elite-area rules. Do not report as complete.
+- Alcaz Prison: skipped as an instance; inspect outdoor Alcaz Isle quests when processing Dustwallow Marsh.
+
+## Reporting format
+For each finished zone: **X officially Elite quests; Y distinct prerequisite chains; Z additional quests involving elites / elite areas**. Cite actual committed revision. Never claim completion without auditing physical objective locations, including quests filed under other zones.
