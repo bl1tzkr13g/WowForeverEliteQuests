@@ -106,7 +106,7 @@ local function makeIndex()
  for _,zone in ipairs(ns.zoneCatalog or {}) do data[zone]={} end
  local s=(search:GetText() or ""):lower():gsub("^%s+",""):gsub("%s+$","")
  for _,r in ipairs(ns.records) do
-  if ns.IsConfirmedElite and ns.IsConfirmedElite(r) and (not r.faction or r.faction==UnitFactionGroup("player")) and (not r.class or r.class==select(2,UnitClass("player"))) and match(r,s) then
+  if ((r.questType=="eliteArea" or r.questType=="eliteNPC") or (ns.IsConfirmedElite and ns.IsConfirmedElite(r))) and (not r.faction or r.faction==UnitFactionGroup("player")) and (not r.class or r.class==select(2,UnitClass("player"))) and match(r,s) then
    data[r.zone]=data[r.zone] or {}
    data[r.zone][r.subzone]=data[r.zone][r.subzone] or {}
    table.insert(data[r.zone][r.subzone],r)
