@@ -27,7 +27,7 @@ function ns.AddRecords(extra)
    local duplicate=false
    if r.id then
     for _, existing in ipairs(ns.records) do
-     if existing.id == r.id then duplicate=true;break end
+     if existing.id == r.id and existing.zone == r.zone then duplicate=true;break end
     end
    end
    if not duplicate then ns.records[#ns.records+1]=r end
