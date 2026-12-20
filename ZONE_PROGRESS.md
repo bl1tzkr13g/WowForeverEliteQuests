@@ -36,20 +36,20 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 20 | City of Dalaran | Skipped | city |
 | 21 | Crafting | Skipped | category, not a physical zone |
 | 22 | Darkshore | First pass committed — needs validation | 7 records: 1 elite-NPC and 6 elite-area candidates; includes Forever custom quests. |
-| 23 | Darkspear Islands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 23 | Darkspear Islands | None — no qualifying outdoor elite quests established | No matching zone-indexed quests or elite NPCs in inspected ForeverGuide data; revisit if custom outdoor evidence appears. |
 | 24 | Darnassus | Skipped | city |
-| 25 | Deadwind Pass | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 25 | Deadwind Pass | None — no qualifying outdoor elite quests established | No matching zone-indexed quests or elite NPCs in inspected data; dungeon/raid Karazhan objectives excluded. |
 | 26 | Deeprun Tram | Skipped | transport instance |
-| 27 | Demon Fall Canyon | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 28 | Desolace | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 27 | Demon Fall Canyon | Skipped — Ashenvale subarea | Outdoor subarea of Ashenvale, not a separate zone; any qualifying physical objectives belong to Ashenvale audit. |
+| 28 | Desolace | First pass committed — needs validation | 6 records: 4 elite-NPC and 2 outdoor escort candidates; 2 multi-step prerequisite groups (Khan Hratha variants and Corrupter). |
 | 29 | Dire Maul | Skipped | dungeon |
-| 30 | Dun Morogh | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 31 | Durotar | Existing / re-audit | Built earlier — needs audit under expanded scope |
-| 32 | Duskwood | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 33 | Dustwallow Marsh | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 34 | Eastern Plaguelands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 30 | Dun Morogh | First pass committed — needs validation | 3 outdoor named-encounter candidates, 0 verified elite-NPC quests; 1 multi-step chain (Rime's Wrath). |
+| 31 | Durotar | Expanded existing build — needs validation | 5 records total: 2 prior plus 3 added; 1 elite-NPC follow-up and 4 candidate/previously listed records; Threat from Below chain. |
+| 32 | Duskwood | First pass committed — needs validation | 6 records: 3 elite-NPC quests and 3 Nightmare Incursion candidates; 3 multi-step chain groups. |
+| 33 | Dustwallow Marsh | First pass committed — needs validation | 4 records involving elite NPCs, including 3 dialogue/escort or location quests; 2 multi-step chain groups; no dungeon objectives. |
+| 34 | Eastern Plaguelands | First pass committed — needs validation | 6 records: 4 elite-NPC and 2 elite-area candidates; 3 multi-step prerequisite groups (Demetria, Nathanos, Darrowshire). |
 | 35 | Elsewhen | Skipped | nonstandard/instance category; review if outdoor evidence emerges |
-| 36 | Elwynn Forest | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 36 | Elwynn Forest | First pass committed — needs validation | 3 elite-NPC-related records: Hogger kill and 2 custom elite-drop delivery follow-ups; no multi-step prerequisite chains verified. |
 | 37 | Elwynn Forest (Blue Whelpling Inn Prototype) | Skipped | prototype map |
 | 38 | Emerald Forest | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 39 | Excavation Site - Bael Modan | Pending | Outdoor eligibility and physical quest objectives to be verified |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Next ten-location batch (Darkspear Islands through Elwynn Forest): **3 None/skipped locations** (Darkspear Islands, Deadwind Pass, Demon Fall Canyon subarea), **7 qualifying parent outdoor zones updated** (Desolace, Dun Morogh, Durotar, Duskwood, Dustwallow Marsh, Eastern Plaguelands, Elwynn Forest). **31 newly added records**, plus 2 existing Durotar records retained = **33 records** across those seven files. **19 elite-NPC-related records** (including noncombat contact and follow-up deliveries), **14 candidate/previously listed records**. Multi-step chain group counts are provisional, not comprehensive. Quest flags, custom encounter rank, and physical coordinates need further validation. Dungeon/raid quests excluded.
 - Five-zone batch (Badlands, Blackrock Mountain, Blasted Lands, Burning Steppes, Darkshore): 26 zone records committed, of which 9 reference elite-ranked NPC targets and 17 are candidate elite-area/escort records. Grark escort quest 4121 appears in two zones due to physical route, giving 25 distinct quest IDs. This is a first-pass audit, not a verified complete census. Blackmaw Hold skipped provisionally as interior/instance. Distinct prerequisite chain totals not independently counted for this batch.
 - Azshara: first-pass quest data committed, **3 elite-NPC quest records** (Hetaera 3510; Mammoth Shark faction variants 89015 and 91611), **6 additional elite-area candidates**, **4 multi-step chain groups** (Hetaera, Scepter/Neptulon, Spitelash, Rimtori). Official Elite flags have not been independently confirmed. Additional elite-ranked open-world NPCs exist without verified associated quests; exclude unverified quest links. Some candidates may be removed after in-game verification.
 - Ashenvale: first-pass outdoor encounter records committed. **0 newly verified official Elite**, **7 candidate elite-area quests**, **6 linked prerequisite groups** (plus one standalone escort). This is a candidate set, not a completed elite-rank or full physical-location audit. Phantim and Emeraldon outdoor elite NPCs exist in the NPC database, but no matching qualifying quest objective was established from the inspected quest records.
