@@ -13,6 +13,11 @@ Zones/Silverpine.lua
 Zones/AlteracMountains.lua
 Zones/Ashenvale.lua
 Zones/Azshara.lua
+Zones/Badlands.lua
+Zones/BlackrockMountain.lua
+Zones/BlastedLands.lua
+Zones/BurningSteppes.lua
+Zones/Darkshore.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
