@@ -2,6 +2,12 @@ local _, ns = ...
 -- Strict allowlist from WoW Forever Wowhead Type: Elite listing.
 -- Research candidates and elite-NPC-only quests remain hidden.
 ns.confirmedEliteIDs={
+ [99]=true,
+ [450]=true,
+ [452]=true,
+ [442]=true,
+ [95885]=true,
+ [95140]=true,
  [97003]=true,
  [97005]=true,
  [639]=true,
