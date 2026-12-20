@@ -12,6 +12,7 @@ Zones/Barrens.lua
 Zones/Silverpine.lua
 Zones/AlteracMountains.lua
 Zones/Ashenvale.lua
+Zones/Azshara.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -21,5 +22,6 @@ Chains.lua
 Zones/SilverpineChains.lua
 Zones/AlteracChains.lua
 Zones/AshenvaleChains.lua
+Zones/AzsharaChains.lua
 UI.lua
 Minimap.lua
