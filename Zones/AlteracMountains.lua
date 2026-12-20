@@ -1,11 +1,36 @@
 local _, ns = ...
--- Alterac Mountains: the quest explicitly classified "Elite" in WoW Forever.
--- The non-Elite prerequisite is included in the chain, not as an Elite entry.
+-- Alterac Mountains: grouped by OBJECTIVE location, even when WoWhead
+-- files the quest under Hillsbrad Foothills or Stormwind City.
+-- Types are exclusive: elite vs eliteArea (normal quest in elite territory).
 ns.AddRecords({
- {id=504,name="Crushridge Warmongers",level=40,min=30,
-  zone="Alterac Mountains",subzone="Ruins of Alterac — Crushridge Hold",
-  giver="Marshal Redpath",pickup="Southshore, Hillsbrad Foothills",
-  gx=49.5,gy=58.7,x=34.9,y=53.5,faction="Alliance",
-  notes="Slay 15 Crushridge Warmongers. Requires Crushridge Bounty (quest 500). Pickup coordinates are in Hillsbrad Foothills; objective coordinates are in Alterac Mountains.",
-  source="Wowhead Forever Type: Elite / ForeverGuide QuestDB"},
+ {id=500,name="Crushridge Bounty",level=36,min=30,zone="Alterac Mountains",
+  subzone="Ruins of Alterac — outer ogre camps",giver="Marshal Redpath",
+  pickup="Southshore, Hillsbrad Foothills",gx=49.5,gy=58.7,x=41.9,y=46.4,
+  faction="Alliance",questType="eliteArea",
+  notes="Collect 9 Dirty Knucklebones from normal Crushridge ogres around the ruins. Complete before Crushridge Warmongers; the elite ogres deeper inside are NOT required."},
+ {id=504,name="Crushridge Warmongers",level=40,min=30,zone="Alterac Mountains",
+  subzone="Ruins of Alterac — Crushridge Hold",giver="Marshal Redpath",
+  pickup="Southshore, Hillsbrad Foothills",gx=49.5,gy=58.7,x=34.9,y=53.5,
+  faction="Alliance",questType="elite",
+  notes="Kill 15 elite Crushridge Warmongers (NPC 2287). Requires Crushridge Bounty (500)."},
+ {id=518,name="The Crown of Will (Maulers)",level=39,min=34,zone="Alterac Mountains",
+  subzone="Ruins of Alterac — Crushridge ogres",giver="Melisara",
+  pickup="Tarren Mill, Hillsbrad Foothills",gx=62.6,gy=20.7,x=41.9,y=46.4,
+  faction="Horde",questType="elite",
+  notes="Kill 14 elite Crushridge Maulers (NPC 2254). Optional breadcrumb: The Crown of Will (495) from Sharlindra in Undercity."},
+ {id=519,name="The Crown of Will (Lieutenants)",level=41,min=34,zone="Alterac Mountains",
+  subzone="Ruins of Alterac — Crushridge Hold",giver="Melisara",
+  pickup="Tarren Mill, Hillsbrad Foothills",gx=62.6,gy=20.7,x=35.7,y=54.3,
+  faction="Horde",questType="elite",
+  notes="Defeat Targ, Muckrake and Glommus; collect all three heads. Requires quest 518."},
+ {id=520,name="The Crown of Will (Mug'thol)",level=43,min=34,zone="Alterac Mountains",
+  subzone="Ruins of Alterac — Crushridge Hold",giver="Melisara",
+  pickup="Tarren Mill, Hillsbrad Foothills",gx=62.6,gy=20.7,x=35.7,y=54.3,
+  faction="Horde",questType="elite",
+  notes="Kill elite Mug'thol (NPC 2257), obtain his head and Crown of Will. Requires quest 519. Follow-up delivery: quest 521."},
+ {id=543,name="The Perenolde Tiara",level=40,min=30,zone="Alterac Mountains",
+  subzone="Ruins of Alterac — Crushridge Hold",giver="Count Remington Ridgewell",
+  pickup="Stormwind City — House of Nobles",gx=76.9,gy=47.8,x=35.6,y=54.4,
+  faction="Alliance",questType="elite",
+  notes="Recover Perenolde Tiara from elite Grel'borg the Miser. Pickup coordinates are in Stormwind City."},
 })
