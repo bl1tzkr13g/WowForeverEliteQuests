@@ -153,7 +153,10 @@ refresh=function()
     return "coordinates unverified"
    end
    local pickup=(r.giver or "Unknown").." — "..(r.pickup or "Unknown").." ("..pos(r.gx,r.gy)..")"
-   local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%d Elite / min %d]|r\n|cff9bdbbc%s|r\nGet: %s\nObjective: %s (%s)",r.name,r.level or 0,r.min or 1,status,pickup,r.subzone,pos(r.x,r.y))
+   local category=(ns.IsConfirmedElite and ns.IsConfirmedElite(r)) and "Official Elite (allowlist)" or (r.questType=="eliteNPC" and "Elite NPC encounter (candidate)" or "Elite-area candidate")
+   local levelText=r.level and tostring(r.level) or "?"
+   local minText=r.min and tostring(r.min) or "?"
+   local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%s / level %s / min %s]|r\n|cff9bdbbc%s|r\nGet: %s\nObjective: %s (%s)",r.name,category,levelText,minText,status,pickup,r.subzone,pos(r.x,r.y))
    local chain=ns.ChainFor and ns.ChainFor(r.id) or {}
    if #chain>1 then
     msg=msg.."\n|cffffd477Required chain ("..(#chain-1).." prerequisites):|r"
