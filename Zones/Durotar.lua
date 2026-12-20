@@ -3,6 +3,9 @@ local _, ns = ...
 -- Records are quest-ID-backed from Forever quest records. Objective positions are
 -- omitted where the exact coordinates have not been independently established.
 ns.AddRecords({
+ {id=99123,name="Lost in the Shadows",zone="Durotar",subzone="Kolkar Crag",questType="eliteArea",notes="Forever outdoor escort of Pal'juh out of Kolkar Crag; objective around 51.41,79.29. Encounter rank not verified."},
+ {id=96877,name="Halikor's Hoof",zone="Durotar",subzone="Thunder Ridge",questType="eliteNPC",notes="Forever item-start follow-up from elite Halikor (NPC 266852); the quest is a delivery to Orgrimmar, not itself a kill objective. Retain only as elite encounter follow-up."},
+ {id=97281,name="A Simmering Storm",zone="Durotar",subzone="Drygulch Ravine",questType="eliteArea",notes="Forever item-start quest in stormy Drygulch Ravine; prerequisite to Stormy Potential (97282); rank not verified."},
  {id=96876,name="Ukor's Lost Pack",level=8,min=5,zone="Durotar",
   subzone="Southern Durotar — Ukor's lost pack",
   giver="Lost Pack (item pickup)",pickup="Southern Durotar; precise item spawn unverified",
