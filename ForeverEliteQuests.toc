@@ -41,6 +41,12 @@ Zones/Tanaris.lua
 Zones/Teldrassil.lua
 Zones/TheHinterlands.lua
 Zones/ThousandNeedles.lua
+Zones/TirisfalGlades.lua
+Zones/UnGoroCrater.lua
+Zones/WesternPlaguelands.lua
+Zones/Westfall.lua
+Zones/Wetlands.lua
+Zones/Winterspring.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -55,5 +61,6 @@ Zones/BatchNextTenChains.lua
 Zones/BatchNextTenBChains.lua
 Zones/BatchNextTenCChains.lua
 Zones/BatchNextTwentyChains.lua
+Zones/FinalOutdoorChains.lua
 UI.lua
 Minimap.lua
