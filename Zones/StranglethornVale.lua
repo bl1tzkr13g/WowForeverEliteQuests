@@ -1,0 +1,11 @@
+local _, ns = ...
+-- Physical outdoor objectives, with provisional elite-area classifications.
+ns.AddRecords({
+ {id=206,name="Mai'Zoth",zone="Stranglethorn Vale",subzone="Kurzen's Compound",questType="eliteNPC",notes="Defeat elite Mai'Zoth for Mind's Eye; preceding Kurzen chain 202/205."},
+ {id=208,name="Big Game Hunter",zone="Stranglethorn Vale",subzone="King Bangalash hunting grounds",questType="eliteNPC",notes="Kill elite King Bangalash; prior mastery quests 188,193,197."},
+ {id=618,name="Facing Negolash",zone="Stranglethorn Vale",subzone="Southern coast — Negolash",questType="eliteNPC",notes="Kill elite Negolash; alternate quest 8554 exists; prerequisites 615 or 8553."},
+ {id=8554,name="Facing Negolash (alternate)",zone="Stranglethorn Vale",subzone="Southern coast — Negolash",questType="eliteNPC",notes="Alternate quest ID for same elite Negolash encounter; mutually exclusive with 618."},
+ {id=614,name="The Captain's Chest",zone="Stranglethorn Vale",subzone="Southern coast — Gorlash",questType="eliteArea",notes="Recover chest from Gorlash; quest hidden in QuestDB; verify rank and active availability."},
+ {id=584,name="Bloodscalp Clan Heads",zone="Stranglethorn Vale",subzone="Zul'Kunda",questType="eliteArea",notes="Kill Bloodscalp leaders; rank unverified."},
+ {id=348,name="Stranglethorn Fever",zone="Stranglethorn Vale",subzone="Jungle — gorilla cave",questType="eliteArea",notes="Protect witch doctor and fight gorillas; rank unverified."},
+})
