@@ -1,0 +1,27 @@
+name: Validate Forever Elite Quest database
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout addon
+        uses: actions/checkout@v4
+      - name: Checkout ForeverGuide reference data
+        uses: actions/checkout@v4
+        with:
+          repository: prezus/ForeverGuide
+          path: upstream/ForeverGuide
+      - name: Run database validation
+        run: |
+          python3 tools/validate_database.py --source-dir upstream/ForeverGuide/Data --output VALIDATION_RESULTS.json
+      - name: Upload validation findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forever-elite-validation
+          path: VALIDATION_RESULTS.json
+          if-no-files-found: warn
