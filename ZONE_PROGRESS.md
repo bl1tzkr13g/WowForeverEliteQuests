@@ -16,7 +16,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 |---:|---|---|---|
 | 1 | Ahn'Qiraj | Skipped | raid instances only |
 | 2 | Alcaz Prison | Skipped | instanced prison/dungeon; outdoor Alcaz Isle objectives belong under Dustwallow Marsh |
-| 3 | Alterac Mountains | Existing / re-audit | Built — expanded first pass; needs comprehensive physical-location audit |
+| 3 | Alterac Mountains | Audited — expanded | 5 official Elite; 5 additional elite-area quests; 7 prerequisite chain groups identified. Outdoor location audit expanded; coordinate and classification validation ongoing. |
 | 4 | Alterac Valley | Skipped | battleground |
 | 5 | Arathi Basin | Skipped | battleground |
 | 6 | Arathi Highlands | Existing / re-audit | Built earlier — needs audit under expanded scope |
@@ -142,7 +142,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 
 ## Completed zone reports
 - Ahn'Qiraj: skipped (raid-only), 0 outdoor quests.
-- Alterac Mountains: earlier first pass committed, **not yet exhaustive** under expanded elite-NPC and elite-area rules. Do not report as complete.
+- Alterac Mountains: expanded audit committed (zone data and chain steps). **5 officially Elite**, **5 additional elite-area quests**, **7 chain groups tracked** (Crushridge, Crown of Will, Durnholde/Perenolde, Assassin's Contract, Horde Baron Vardus, Dark Council, Rogue relics). Some objective coordinates and eligibility classifications require in-game confirmation; this is not a guarantee of exhaustive coverage.
 - Alcaz Prison: skipped as an instance; inspect outdoor Alcaz Isle quests when processing Dustwallow Marsh.
 
 ## Reporting format
