@@ -87,41 +87,41 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 71 | Scarlet Monastery | Skipped | dungeon |
 | 72 | Scholomance | Skipped | dungeon |
 | 73 | Searing Gorge | First pass committed — needs validation | 4 records: 2 elite-NPC quests (Obsidion/Lathoric, Maltorius), 2 elite-area/escort candidates; delivery-only Margol horn excluded. |
-| 74 | Shadow Hold | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 74 | Shadow Hold | Skipped — Felwood interior | Shadow Hold is an interior Jaedenar area; excluded as separate outdoor zone. |
 | 75 | Shadowfang Keep | Skipped | dungeon |
-| 76 | Shark-Infested Waters | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 77 | Shen'dralas | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 78 | Silithus | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 79 | Silverpine Forest | Existing / re-audit | Built earlier — needs audit under expanded scope |
-| 80 | Starfall Village | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 81 | Stonetalon Mountains | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 82 | Storm Cliffs | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 76 | Shark-Infested Waters | None — open-water subarea | No independent quest objective established; coastal encounters belong to parent zones. |
+| 77 | Shen'dralas | Deferred — custom location unverified | No outdoor elite quest objective located in Shen'dralas established in inspected ForeverGuide records. |
+| 78 | Silithus | First pass committed — needs validation | 6 records: Deathclasp elite kill, Qiraji/Twilight summoning and elite-area objectives; several reagent quests are noncombat and provisional. |
+| 79 | Silverpine Forest | Expanded existing — needs validation | Existing 6 records plus 3 new Pyrewood escort/kill records = 9 zone records; candidate elite status unverified. |
+| 80 | Starfall Village | Skipped — Winterspring subarea | Village is within Winterspring; any qualifying objectives belong to parent zone. |
+| 81 | Stonetalon Mountains | First pass committed — needs validation | 5 records: Besseleth elite and 4 named/escort elite-area candidates. |
+| 82 | Storm Cliffs | None — custom location unverified | No physically located elite quest established in inspected ForeverGuide records. |
 | 83 | Stormr's Test Map | Skipped | test map |
 | 84 | Stormwind City | Skipped | city |
-| 85 | Stranglethorn Vale | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 85 | Stranglethorn Vale | First pass committed — needs validation | 7 records: Mai'Zoth, King Bangalash, two alternate Negolash IDs, plus 3 elite-area candidates. |
 | 86 | Stratholme | Skipped | dungeon |
 | 87 | Sunken Temple | Skipped | dungeon |
-| 88 | Swamp of Sorrows | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 89 | Tanaris | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 90 | Teldrassil | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 88 | Swamp of Sorrows | First pass committed — needs validation | 2 records: Galen's Escape escort and The Swamp Talker; elite rank unverified. |
+| 89 | Tanaris | First pass committed — needs validation | 3 outdoor encounter candidates: Caliph Scorpidsting, Andre Firebeard and OOX-17/TN escort. |
+| 90 | Teldrassil | First pass committed — needs validation | 2 records: Oakenscowl elite and Ursal the Mauler candidate; Barrow Den interior excluded. |
 | 91 | Temple of Ahn'Qiraj | Skipped | raid |
 | 92 | Test Dungeon | Skipped | test map |
-| 93 | The Barrens | Existing / re-audit | Built earlier — needs audit under expanded scope |
-| 94 | The Barrow Deeps | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 95 | The Burning of Andorhal | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 96 | The Crystal Vale | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 93 | The Barrens | Expanded existing — needs validation | Existing 2 records plus 3 new Bruuz, Isha Awak, Hezrul records = 5 zone records. |
+| 94 | The Barrow Deeps | Skipped — Teldrassil interior | Barrow Den interior excluded; outdoor quests assigned to Teldrassil. |
+| 95 | The Burning of Andorhal | Deferred — event/custom location | No independently established qualifying outdoor quest assigned to this separate location. |
+| 96 | The Crystal Vale | Skipped — Silithus subarea | Outdoor objectives in Crystal Vale belong to Silithus. |
 | 97 | The Deadmines | Skipped | dungeon |
-| 98 | The Drowned City | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 98 | The Drowned City | Deferred — custom location unverified | No independently established physical outdoor elite objective. |
 | 99 | The Great Sea | Skipped | open water, not a discrete questing zone; objectives assigned to shore zone |
 | 100 | The Hall of Thanes | Skipped | interior |
-| 101 | The Hinterlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 101 | The Hinterlands | First pass committed — needs validation | 6 records: Jintha'alor elite city quests, Sharpbeak, Ancient Egg, and two outdoor escorts. |
 | 102 | The Scarab Dais | Skipped | raid-associated subarea; outdoor objectives assigned to Silithus |
 | 103 | The Shaper's Terrace | Skipped | subarea; objectives assigned to Un'Goro Crater |
 | 104 | The Stockade | Skipped | dungeon |
-| 105 | The Tainted Scar | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 105 | The Tainted Scar | Skipped — Blasted Lands subarea | Outdoor elite objectives belong to Blasted Lands; not a separate zone. |
 | 106 | The Temple of Atal'Hakkar | Skipped | dungeon |
 | 107 | The Veiled Sea | Skipped | open water, not a discrete questing zone |
-| 108 | Thousand Needles | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 108 | Thousand Needles | First pass committed — needs validation | 3 records: Rok'Alim elite, Arnak Grimtotem and Lakota Windsong escort; Test of Endurance tracked as prerequisite. |
 | 109 | Thunder Bluff | Skipped | city |
 | 110 | Tirisfal Glades | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 111 | Tyler's Test Map (Desolace) | Skipped | test map |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Twenty-location batch (Shadow Hold through Thousand Needles): **8 new zone files** (Silithus 6, Stonetalon 5, Stranglethorn 7, Swamp 2, Tanaris 3, Teldrassil 2, Hinterlands 6, Thousand Needles 3) = **34 new records**; **2 existing zones expanded** (Silverpine +3, Barrens +3), yielding **40 added records across 10 zones**. **10 other locations** marked skipped, none or deferred with reasoning. Chain links stored in BatchNextTwentyChains.lua. Some candidates are noncombat reagent/turn-in quests in elite-heavy areas and must be verified before being treated as official Elite. Dungeon interiors excluded. Quest count does not establish official Elite flag counts.
 - Ten-location batch (Manor Mistmantle through Searing Gorge): **5 outdoor zones committed** (Moonglade 1, Mount Hyjal 3, Mulgore 3, Redridge Mountains 5, Searing Gorge 4) = **16 quest records**, **8 elite-NPC-associated** and **8 outdoor encounter candidates**. **2 skipped subareas** (Manor Mistmantle, Ruins of Lordaeron), **2 None** (Riverglades, Ruins of Gilneas), **1 deferred** (Scarlet Enclave). Quest prerequisites tracked in BatchNextTenCChains.lua; counts and objective coordinates require in-game verification. Delivery-only Margol Horn excluded from Searing Gorge. No dungeon or raid objectives intentionally included.
 - Ten-location batch (Emerald Forest through Loch Modan): **4 outdoor parent zones committed** (Felwood 1, Feralas 6, Hillsbrad Foothills 5, Loch Modan 5), **17 records** total, of which 7 are elite-NPC-associated and 10 are elite-area candidates. **3 None** (Emerald Forest, Gilneas, Krol'dok Stronghold), **2 subareas skipped** (Bael Modan and Wetlands excavation sites), **1 deferred** (Hyjal Crater: objectives in Mount Hyjal map 616 cannot yet be assigned specifically to Crater). Prerequisite metadata added; rank, coordinates, and eligibility need validation. No instance/raid objectives intentionally included.
 - Next ten-location batch (Darkspear Islands through Elwynn Forest): **3 None/skipped locations** (Darkspear Islands, Deadwind Pass, Demon Fall Canyon subarea), **7 qualifying parent outdoor zones updated** (Desolace, Dun Morogh, Durotar, Duskwood, Dustwallow Marsh, Eastern Plaguelands, Elwynn Forest). **31 newly added records**, plus 2 existing Durotar records retained = **33 records** across those seven files. **19 elite-NPC-related records** (including noncombat contact and follow-up deliveries), **14 candidate/previously listed records**. Multi-step chain group counts are provisional, not comprehensive. Quest flags, custom encounter rank, and physical coordinates need further validation. Dungeon/raid quests excluded.
