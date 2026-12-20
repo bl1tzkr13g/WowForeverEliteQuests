@@ -66,27 +66,27 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 50 | Karazhan Crypts | Skipped | instance |
 | 51 | Krol'dok Stronghold | None — unverified custom subarea | No qualifying outdoor elite quest established in inspected quest/NPC records; revisit if physical objective evidence emerges. |
 | 52 | Loch Modan | First pass committed — needs validation | 5 records: 3 elite-NPC-associated (Chok'sul, Ol' Sooty and its turn-in), 2 candidates; 1 linked prerequisite group. |
-| 53 | Manor Mistmantle | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 53 | Manor Mistmantle | Skipped — Duskwood subarea | Named outdoor location belongs to Duskwood; no independently verified qualifying objective specifically in Manor Mistmantle. |
 | 54 | Maraudon | Skipped | dungeon |
 | 55 | Molten Core | Skipped | raid |
-| 56 | Moonglade | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 57 | Mount Hyjal | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 58 | Mulgore | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 56 | Moonglade | First pass committed — needs validation | 1 outdoor scripted elite-area defense quest: The Nightmare Manifests (8736); precursor objectives 8735 occur at distant Emerald Dream portals. |
+| 57 | Mount Hyjal | First pass committed — needs validation | 3 records: 1 elite-NPC encounter Head Scratcher (92446), 2 faction bone-pile encounter candidates (92591/92592). Includes quests previously deferred from Hyjal Crater. |
+| 58 | Mulgore | First pass committed — needs validation | 3 records: 1 elite-NPC quest Broodmother Valraxx, 2 named outdoor encounter candidates. |
 | 59 | Naxxramas | Skipped | raid |
 | 60 | Onyxia's Lair | Skipped | raid |
 | 61 | Orgrimmar | Skipped | city |
 | 62 | Ragefire Chasm | Skipped | dungeon |
 | 63 | Razorfen Downs | Skipped | dungeon |
 | 64 | Razorfen Kraul | Skipped | dungeon |
-| 65 | Redridge Mountains | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 66 | Riverglades | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 65 | Redridge Mountains | First pass committed — needs validation | 5 records: 4 elite-NPC-associated (Tharil'zun, Gath'Ilzogg, Morganth, Gar'im) and 1 named encounter candidate (Fangore). |
+| 66 | Riverglades | None — custom location unverified | No matching outdoor elite objective established in inspected ForeverGuide quest/NPC records. |
 | 67 | Ruins of Ahn'Qiraj | Skipped | raid |
-| 68 | Ruins of Gilneas | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 69 | Ruins of Lordaeron | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 70 | Scarlet Enclave | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 68 | Ruins of Gilneas | None — custom location unverified | No matching outdoor elite objective established in inspected ForeverGuide quest/NPC records. |
+| 69 | Ruins of Lordaeron | Skipped — city subarea | Ruins above Undercity are a capital-city area; no independently verified outdoor elite objective. |
+| 70 | Scarlet Enclave | Deferred — area eligibility unverified | No independently verified open-world elite quest assigned to Scarlet Enclave; avoid including instanced or class-starting content. |
 | 71 | Scarlet Monastery | Skipped | dungeon |
 | 72 | Scholomance | Skipped | dungeon |
-| 73 | Searing Gorge | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 73 | Searing Gorge | First pass committed — needs validation | 4 records: 2 elite-NPC quests (Obsidion/Lathoric, Maltorius), 2 elite-area/escort candidates; delivery-only Margol horn excluded. |
 | 74 | Shadow Hold | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 75 | Shadowfang Keep | Skipped | dungeon |
 | 76 | Shark-Infested Waters | Pending | Outdoor eligibility and physical quest objectives to be verified |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Ten-location batch (Manor Mistmantle through Searing Gorge): **5 outdoor zones committed** (Moonglade 1, Mount Hyjal 3, Mulgore 3, Redridge Mountains 5, Searing Gorge 4) = **16 quest records**, **8 elite-NPC-associated** and **8 outdoor encounter candidates**. **2 skipped subareas** (Manor Mistmantle, Ruins of Lordaeron), **2 None** (Riverglades, Ruins of Gilneas), **1 deferred** (Scarlet Enclave). Quest prerequisites tracked in BatchNextTenCChains.lua; counts and objective coordinates require in-game verification. Delivery-only Margol Horn excluded from Searing Gorge. No dungeon or raid objectives intentionally included.
 - Ten-location batch (Emerald Forest through Loch Modan): **4 outdoor parent zones committed** (Felwood 1, Feralas 6, Hillsbrad Foothills 5, Loch Modan 5), **17 records** total, of which 7 are elite-NPC-associated and 10 are elite-area candidates. **3 None** (Emerald Forest, Gilneas, Krol'dok Stronghold), **2 subareas skipped** (Bael Modan and Wetlands excavation sites), **1 deferred** (Hyjal Crater: objectives in Mount Hyjal map 616 cannot yet be assigned specifically to Crater). Prerequisite metadata added; rank, coordinates, and eligibility need validation. No instance/raid objectives intentionally included.
 - Next ten-location batch (Darkspear Islands through Elwynn Forest): **3 None/skipped locations** (Darkspear Islands, Deadwind Pass, Demon Fall Canyon subarea), **7 qualifying parent outdoor zones updated** (Desolace, Dun Morogh, Durotar, Duskwood, Dustwallow Marsh, Eastern Plaguelands, Elwynn Forest). **31 newly added records**, plus 2 existing Durotar records retained = **33 records** across those seven files. **19 elite-NPC-related records** (including noncombat contact and follow-up deliveries), **14 candidate/previously listed records**. Multi-step chain group counts are provisional, not comprehensive. Quest flags, custom encounter rank, and physical coordinates need further validation. Dungeon/raid quests excluded.
 - Five-zone batch (Badlands, Blackrock Mountain, Blasted Lands, Burning Steppes, Darkshore): 26 zone records committed, of which 9 reference elite-ranked NPC targets and 17 are candidate elite-area/escort records. Grark escort quest 4121 appears in two zones due to physical route, giving 25 distinct quest IDs. This is a first-pass audit, not a verified complete census. Blackmaw Hold skipped provisionally as interior/instance. Distinct prerequisite chain totals not independently counted for this batch.
