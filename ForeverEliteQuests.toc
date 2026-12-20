@@ -42,7 +42,7 @@ Zones/Teldrassil.lua
 Zones/TheHinterlands.lua
 Zones/ThousandNeedles.lua
 Zones/TirisfalGlades.lua
-Zones/UnGoroCrater.lua
+Zones/Un'GoroCrater.lua
 Zones/WesternPlaguelands.lua
 Zones/Westfall.lua
 Zones/Wetlands.lua
