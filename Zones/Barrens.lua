@@ -2,6 +2,10 @@ local _, ns = ...
 -- WoW Forever Wowhead Type: Elite; objective in The Barrens.
 -- Horde and Alliance have distinct quest IDs for the same encounter.
 ns.AddRecords({
+ {id=92706,name="WANTED: Bruuz",zone="The Barrens",subzone="Ratchet coast",questType="eliteNPC",notes="Forever quest to recover dorsal fin from elite Bruuz (209797)."},
+ {id=873,name="Isha Awak",zone="The Barrens",subzone="Northwatch coast",questType="eliteArea",notes="Kill Isha Awak; requires Mahren Skyseer (874); rank unverified."},
+ {id=852,name="Hezrul Bloodmark",zone="The Barrens",subzone="Centaur camps",questType="eliteArea",notes="Kill Hezrul; requires Verog the Dervish (851); rank unverified."},
+
  {id=97003,name="Chol'aruk the Ravener",level=21,min=15,zone="The Barrens",
   subzone="Thorn Hill — Chol'aruk's cave",x=58.2,y=24.9,
   giver="Gur'ak",pickup="North of the Crossroads",gx=52.7,gy=29.1,
