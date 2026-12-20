@@ -28,6 +28,11 @@ Zones/Felwood.lua
 Zones/Feralas.lua
 Zones/HillsbradFoothills.lua
 Zones/LochModan.lua
+Zones/Moonglade.lua
+Zones/MountHyjal.lua
+Zones/Mulgore.lua
+Zones/RedridgeMountains.lua
+Zones/SearingGorge.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -40,5 +45,6 @@ Zones/AshenvaleChains.lua
 Zones/AzsharaChains.lua
 Zones/BatchNextTenChains.lua
 Zones/BatchNextTenBChains.lua
+Zones/BatchNextTenCChains.lua
 UI.lua
 Minimap.lua
