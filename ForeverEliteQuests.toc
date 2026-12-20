@@ -24,6 +24,10 @@ Zones/Duskwood.lua
 Zones/DustwallowMarsh.lua
 Zones/EasternPlaguelands.lua
 Zones/ElwynnForest.lua
+Zones/Felwood.lua
+Zones/Feralas.lua
+Zones/HillsbradFoothills.lua
+Zones/LochModan.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -35,5 +39,6 @@ Zones/AlteracChains.lua
 Zones/AshenvaleChains.lua
 Zones/AzsharaChains.lua
 Zones/BatchNextTenChains.lua
+Zones/BatchNextTenBChains.lua
 UI.lua
 Minimap.lua
