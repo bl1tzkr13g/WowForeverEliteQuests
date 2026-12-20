@@ -21,7 +21,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 5 | Arathi Basin | Skipped | battleground |
 | 6 | Arathi Highlands | Audited — expanded | 16 previously Elite-listed outdoor objective records; 7 additional outdoor elite-area records; prerequisite chains retained in Chains.lua. Some classification/coordinates still require validation. |
 | 7 | Ashenvale | First pass committed — needs validation | 0 newly verified official Elite; 7 candidate elite-area outdoor quests; 6 linked prerequisite groups and 1 standalone escort. NPC ranks and several objective subzones need verification. |
-| 8 | Azshara | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 8 | Azshara | First pass committed — needs validation | 0 newly confirmed official Elite flags; 3 elite-NPC quest records (Hetaera and two faction Mammoth Shark variants); 6 additional candidate elite-area records; 4 multi-step prerequisite chain groups. |
 | 9 | Badlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 10 | Battle for Gilneas | Skipped | battleground |
 | 11 | Blackfathom Deeps | Skipped | dungeon |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Azshara: first-pass quest data committed, **3 elite-NPC quest records** (Hetaera 3510; Mammoth Shark faction variants 89015 and 91611), **6 additional elite-area candidates**, **4 multi-step chain groups** (Hetaera, Scepter/Neptulon, Spitelash, Rimtori). Official Elite flags have not been independently confirmed. Additional elite-ranked open-world NPCs exist without verified associated quests; exclude unverified quest links. Some candidates may be removed after in-game verification.
 - Ashenvale: first-pass outdoor encounter records committed. **0 newly verified official Elite**, **7 candidate elite-area quests**, **6 linked prerequisite groups** (plus one standalone escort). This is a candidate set, not a completed elite-rank or full physical-location audit. Phantim and Emeraldon outdoor elite NPCs exist in the NPC database, but no matching qualifying quest objective was established from the inspected quest records.
 - Arathi Highlands: physical-objective expansion committed. 16 previously Elite-listed outdoor records and 7 additional elite-area records; quest chains already tracked in Chains.lua, with distinct chain-group total not yet independently validated. Removed Alterac Crown of Will duplicates and city-only delivery records from the Arathi/Hillsbrad source. No in-game testing yet.
 - Ahn'Qiraj: skipped (raid-only), 0 outdoor quests.
