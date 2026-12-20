@@ -130,7 +130,7 @@ refresh=function()
   local n=0 for _,a in pairs(idx[zone]) do n=n+#a end
   b.label:SetText(zone.."\n|cff999999"..n.." quests|r")
   if zone==selectedZone then b:SetBackdropColor(.15,.25,.24,1) end
-  b:SetScript("OnClick",function()selectedZone=zone;selectedArea=nil;refresh()end)
+  b:SetScript("OnClick",function()selectedZone=zone;selectedArea=nil;areasFrame:SetVerticalScroll(0);questsFrame:SetVerticalScroll(0);refresh()end)
   zy=zy+41
  end
  zonesContent:SetHeight(math.max(406,zy))
@@ -139,7 +139,7 @@ refresh=function()
   local b=createRow(areasContent,areaButtons,182,57,ay)
   b.label:SetText(area.."\n|cff999999"..#idx[selectedZone][area].." quests|r")
   if area==selectedArea then b:SetBackdropColor(.15,.25,.24,1) end
-  b:SetScript("OnClick",function()selectedArea=area;refresh()end)
+  b:SetScript("OnClick",function()selectedArea=area;questsFrame:SetVerticalScroll(0);refresh()end)
   ay=ay+60
  end
  areasContent:SetHeight(math.max(406,ay))
@@ -167,6 +167,7 @@ refresh=function()
    end
    local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0))
    b:SetHeight(height)
+   b.label:SetText(msg)
    b:SetScript("OnClick",function()
     if IsShiftKeyDown() then ns.OpenMap(r,false) else ns.OpenMap(r,true) end
     if r.notes then print("|cffffcc66Elite Quests:|r "..r.notes) end
