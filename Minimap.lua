@@ -9,28 +9,14 @@ launcher:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 launcher:RegisterForDrag("LeftButton")
 launcher:SetClampedToScreen(true)
 
--- Use the same compass symbol as ForeverGuide, with a built-in fallback
--- if ForeverGuide is not installed.
-local icon = launcher:CreateTexture(nil, "ARTWORK")
-icon:SetSize(23,23)
-icon:SetPoint("CENTER", -1, 1)
-local guideCompass = "Interface\\Icons\\Ability_Hunter_EagleEye"
-icon:SetTexture(guideCompass)
-icon:SetTexCoord(.06,.94,.06,.94)
-
--- The elite frame texture is a horizontal atlas: the RIGHT half contains
--- the dragon ornament. Mirror that half horizontally so the dragon projects
--- LEFT from the button rather than drawing the atlas' stray frame lines.
-local dragon = launcher:CreateTexture(nil, "OVERLAY")
-dragon:SetTexture("Interface\\TargetingFrame\\UI-TargetingFrame-Elite")
-dragon:SetSize(68,68)
-dragon:SetPoint("CENTER", launcher, "CENTER", -16, 1)
-dragon:SetTexCoord(1,.5,0,1)
--- Keep the icon legible and avoid a second giant minimap tracking border.
-local edge = launcher:CreateTexture(nil, "OVERLAY")
-edge:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-edge:SetSize(46,46)
-edge:SetPoint("CENTER", launcher, "CENTER", -1, 1)
+-- Single custom image: mirrored gold elite dragon + Forever Guide-style compass.
+-- Install Textures/ForeverEliteMinimap.tga alongside the addon files.
+-- One texture prevents the old split-atlas dragon and border artifacts.
+local artwork = launcher:CreateTexture(nil, "ARTWORK")
+artwork:SetTexture("Interface\\AddOns\\ForeverEliteQuests\\Textures\\ForeverEliteMinimap")
+artwork:SetSize(66, 66)
+artwork:SetPoint("CENTER", launcher, "CENTER", -12, 0)
+artwork:SetTexCoord(0, 1, 0, 1)
 launcher:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
 launcher:SetAlpha(1)
 
