@@ -2,7 +2,7 @@ local _, ns = ...
 -- Silverpine Forest: quests explicitly marked Elite on Wowhead Forever.
 -- Normal quests are represented in prerequisite chains, not as standalone Elite entries.
 ns.AddRecords({
- {id=424,name="Arugal's Folly (Grimson the Pale)",zone="Silverpine Forest",subzone="Pyrewood Village",questType="eliteArea",notes="Kill Grimson the Pale; prerequisite Arugal's Folly (423), follow-up (99)."},
+ {id=424,name="Arugal's Folly",zone="Silverpine Forest",subzone="Pyrewood Village",questType="eliteArea",notes="Kill Grimson the Pale; prerequisite Arugal's Folly (423), follow-up (99)."},
  {id=435,name="Escorting Erland",zone="Silverpine Forest",subzone="Ivar Patch — northern road",questType="eliteArea",notes="Escort Erland outdoors; enemy rank unverified."},
  {id=530,name="A Husband's Revenge",zone="Silverpine Forest",subzone="Pyrewood outskirts",questType="eliteArea",notes="Kill Valdred Moray; requires 441; target rank unverified."},
 
