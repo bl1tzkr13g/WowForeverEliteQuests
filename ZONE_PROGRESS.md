@@ -22,20 +22,20 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 6 | Arathi Highlands | Audited — expanded | 16 previously Elite-listed outdoor objective records; 7 additional outdoor elite-area records; prerequisite chains retained in Chains.lua. Some classification/coordinates still require validation. |
 | 7 | Ashenvale | First pass committed — needs validation | 0 newly verified official Elite; 7 candidate elite-area outdoor quests; 6 linked prerequisite groups and 1 standalone escort. NPC ranks and several objective subzones need verification. |
 | 8 | Azshara | First pass committed — needs validation | 0 newly confirmed official Elite flags; 3 elite-NPC quest records (Hetaera and two faction Mammoth Shark variants); 6 additional candidate elite-area records; 4 multi-step prerequisite chain groups. |
-| 9 | Badlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 9 | Badlands | First pass committed — needs validation | 5 records: 3 elite-NPC, 2 elite-area candidates; Tremors/Broken Alliances and Ambassador chains. |
 | 10 | Battle for Gilneas | Skipped | battleground |
 | 11 | Blackfathom Deeps | Skipped | dungeon |
-| 12 | Blackmaw Hold | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 12 | Blackmaw Hold | Skipped — instance/interior | Quests explicitly require entering Blackmaw Hold; exclude as dungeon/interior until confirmed outdoor. Parent Azshara remains separately audited. |
 | 13 | Blackrock Depths | Skipped | dungeon |
-| 14 | Blackrock Mountain | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 14 | Blackrock Mountain | First pass committed — needs validation | 3 records: 2 Pyron faction variants and 1 outdoor escort segment; no elite-ranked quest targets independently confirmed. |
 | 15 | Blackrock Spire | Skipped | dungeon |
 | 16 | Blackwing Lair | Skipped | raid |
-| 17 | Blasted Lands | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 18 | Burning Steppes | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 17 | Blasted Lands | First pass committed — needs validation | 6 records: 4 elite-NPC and 2 elite-area candidates; Razelikh, Vek'zol and custom Calefactus included. |
+| 18 | Burning Steppes | First pass committed — needs validation | 5 records: 1 elite-NPC and 4 elite-area candidates; Grark escort shares quest ID with Blackrock Mountain. |
 | 19 | Caverns of Time | Skipped | instance hub |
 | 20 | City of Dalaran | Skipped | city |
 | 21 | Crafting | Skipped | category, not a physical zone |
-| 22 | Darkshore | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 22 | Darkshore | First pass committed — needs validation | 7 records: 1 elite-NPC and 6 elite-area candidates; includes Forever custom quests. |
 | 23 | Darkspear Islands | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 24 | Darnassus | Skipped | city |
 | 25 | Deadwind Pass | Pending | Outdoor eligibility and physical quest objectives to be verified |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Five-zone batch (Badlands, Blackrock Mountain, Blasted Lands, Burning Steppes, Darkshore): 26 zone records committed, of which 9 reference elite-ranked NPC targets and 17 are candidate elite-area/escort records. Grark escort quest 4121 appears in two zones due to physical route, giving 25 distinct quest IDs. This is a first-pass audit, not a verified complete census. Blackmaw Hold skipped provisionally as interior/instance. Distinct prerequisite chain totals not independently counted for this batch.
 - Azshara: first-pass quest data committed, **3 elite-NPC quest records** (Hetaera 3510; Mammoth Shark faction variants 89015 and 91611), **6 additional elite-area candidates**, **4 multi-step chain groups** (Hetaera, Scepter/Neptulon, Spitelash, Rimtori). Official Elite flags have not been independently confirmed. Additional elite-ranked open-world NPCs exist without verified associated quests; exclude unverified quest links. Some candidates may be removed after in-game verification.
 - Ashenvale: first-pass outdoor encounter records committed. **0 newly verified official Elite**, **7 candidate elite-area quests**, **6 linked prerequisite groups** (plus one standalone escort). This is a candidate set, not a completed elite-rank or full physical-location audit. Phantim and Emeraldon outdoor elite NPCs exist in the NPC database, but no matching qualifying quest objective was established from the inspected quest records.
 - Arathi Highlands: physical-objective expansion committed. 16 previously Elite-listed outdoor records and 7 additional elite-area records; quest chains already tracked in Chains.lua, with distinct chain-group total not yet independently validated. Removed Alterac Crown of Will duplicates and city-only delivery records from the Arathi/Hillsbrad source. No in-game testing yet.
