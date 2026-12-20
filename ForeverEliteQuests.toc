@@ -20,5 +20,6 @@ EliteOnly.lua
 Chains.lua
 Zones/SilverpineChains.lua
 Zones/AlteracChains.lua
+Zones/AshenvaleChains.lua
 UI.lua
 Minimap.lua
