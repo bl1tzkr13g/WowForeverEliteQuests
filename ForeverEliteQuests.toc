@@ -33,6 +33,14 @@ Zones/MountHyjal.lua
 Zones/Mulgore.lua
 Zones/RedridgeMountains.lua
 Zones/SearingGorge.lua
+Zones/Silithus.lua
+Zones/StonetalonMountains.lua
+Zones/StranglethornVale.lua
+Zones/SwampofSorrows.lua
+Zones/Tanaris.lua
+Zones/Teldrassil.lua
+Zones/TheHinterlands.lua
+Zones/ThousandNeedles.lua
 WowheadElite.lua
 Candidates.lua
 Zones/Durotar.lua
@@ -46,5 +54,6 @@ Zones/AzsharaChains.lua
 Zones/BatchNextTenChains.lua
 Zones/BatchNextTenBChains.lua
 Zones/BatchNextTenCChains.lua
+Zones/BatchNextTwentyChains.lua
 UI.lua
 Minimap.lua
