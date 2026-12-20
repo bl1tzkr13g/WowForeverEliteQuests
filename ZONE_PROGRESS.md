@@ -123,24 +123,25 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 107 | The Veiled Sea | Skipped | open water, not a discrete questing zone |
 | 108 | Thousand Needles | First pass committed — needs validation | 3 records: Rok'Alim elite, Arnak Grimtotem and Lakota Windsong escort; Test of Endurance tracked as prerequisite. |
 | 109 | Thunder Bluff | Skipped | city |
-| 110 | Tirisfal Glades | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 110 | Tirisfal Glades | First pass committed — needs validation | 1 named outdoor encounter candidate: Maggot Eye; crypt interior excluded. |
 | 111 | Tyler's Test Map (Desolace) | Skipped | test map |
 | 112 | Uldaman | Skipped | dungeon |
-| 113 | Un'Goro Crater | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 113 | Un'Goro Crater | First pass committed — needs validation | 4 records: Blazerunner elite NPC and 3 outdoor named/escort candidates. |
 | 114 | Undercity | Skipped | city |
 | 115 | Unused | Skipped | unused map |
 | 116 | Wailing Caverns | Skipped | dungeon |
 | 117 | Warsong Gulch | Skipped | battleground |
-| 118 | Western Plaguelands | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 119 | Westfall | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 120 | Wetlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 121 | Whelgar's Excavation Site | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 122 | Winterspring | Pending | Outdoor eligibility and physical quest objectives to be verified |
-| 123 | Zephras Isle | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 118 | Western Plaguelands | First pass committed — needs validation | 6 records: 5 elite-NPC-related and 1 Scarlet stronghold scouting candidate; includes faction Araj/Barov variants. |
+| 119 | Westfall | First pass committed — needs validation | 2 outdoor encounter/escort candidates; dungeon interior excluded. |
+| 120 | Wetlands | First pass committed — needs validation | 5 records: 3 elite-NPC-related and 2 outdoor encounter candidates; Whelgar excavation site covered here. |
+| 121 | Whelgar's Excavation Site | Skipped — Wetlands subarea | Whelgar's Excavation Site objective Ormer's Revenge (296) included under Wetlands; no duplicate file. |
+| 122 | Winterspring | First pass committed — needs validation | 5 records: 4 elite-NPC kills (Ursius, Brumeran, Shy-Rotam, High Chief Winterfall) and 1 escort candidate. |
+| 123 | Zephras Isle | Deferred — Forever custom zone needs dedicated source audit | ForeverGuide QuestDB did not contain zone-indexed Zephras quests; separate Forever quest datasets report 108 Zephras quests. Do not mark None or fabricate elite encounters; requires dedicated quest/NPC verification. |
 | 124 | Zul'Farrak | Skipped | dungeon |
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Remaining qualifying-zone batch (Tirisfal Glades through Zephras Isle): **6 new outdoor zone files**, 23 quest records (Tirisfal 1, Un'Goro 4, Western Plaguelands 6, Westfall 2, Wetlands 5, Winterspring 5). Whelgar's Excavation Site assigned to Wetlands, not duplicated. Zephras Isle deferred pending audit of separate custom Forever quest dataset; not assumed empty. Added prerequisite metadata in Zones/FinalOutdoorChains.lua. Candidate elite-area records remain provisional; exact coordinates and official Elite quest flags not independently verified.
 - Twenty-location batch (Shadow Hold through Thousand Needles): **8 new zone files** (Silithus 6, Stonetalon 5, Stranglethorn 7, Swamp 2, Tanaris 3, Teldrassil 2, Hinterlands 6, Thousand Needles 3) = **34 new records**; **2 existing zones expanded** (Silverpine +3, Barrens +3), yielding **40 added records across 10 zones**. **10 other locations** marked skipped, none or deferred with reasoning. Chain links stored in BatchNextTwentyChains.lua. Some candidates are noncombat reagent/turn-in quests in elite-heavy areas and must be verified before being treated as official Elite. Dungeon interiors excluded. Quest count does not establish official Elite flag counts.
 - Ten-location batch (Manor Mistmantle through Searing Gorge): **5 outdoor zones committed** (Moonglade 1, Mount Hyjal 3, Mulgore 3, Redridge Mountains 5, Searing Gorge 4) = **16 quest records**, **8 elite-NPC-associated** and **8 outdoor encounter candidates**. **2 skipped subareas** (Manor Mistmantle, Ruins of Lordaeron), **2 None** (Riverglades, Ruins of Gilneas), **1 deferred** (Scarlet Enclave). Quest prerequisites tracked in BatchNextTenCChains.lua; counts and objective coordinates require in-game verification. Delivery-only Margol Horn excluded from Searing Gorge. No dungeon or raid objectives intentionally included.
 - Ten-location batch (Emerald Forest through Loch Modan): **4 outdoor parent zones committed** (Felwood 1, Feralas 6, Hillsbrad Foothills 5, Loch Modan 5), **17 records** total, of which 7 are elite-NPC-associated and 10 are elite-area candidates. **3 None** (Emerald Forest, Gilneas, Krol'dok Stronghold), **2 subareas skipped** (Bael Modan and Wetlands excavation sites), **1 deferred** (Hyjal Crater: objectives in Mount Hyjal map 616 cannot yet be assigned specifically to Crater). Prerequisite metadata added; rank, coordinates, and eligibility need validation. No instance/raid objectives intentionally included.
