@@ -20,7 +20,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 4 | Alterac Valley | Skipped | battleground |
 | 5 | Arathi Basin | Skipped | battleground |
 | 6 | Arathi Highlands | Audited — expanded | 16 previously Elite-listed outdoor objective records; 7 additional outdoor elite-area records; prerequisite chains retained in Chains.lua. Some classification/coordinates still require validation. |
-| 7 | Ashenvale | Pending | Outdoor eligibility and physical quest objectives to be verified |
+| 7 | Ashenvale | First pass committed — needs validation | 0 newly verified official Elite; 7 candidate elite-area outdoor quests; 6 linked prerequisite groups and 1 standalone escort. NPC ranks and several objective subzones need verification. |
 | 8 | Azshara | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 9 | Badlands | Pending | Outdoor eligibility and physical quest objectives to be verified |
 | 10 | Battle for Gilneas | Skipped | battleground |
@@ -141,6 +141,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 125 | Zul'Gurub | Skipped | raid |
 
 ## Completed zone reports
+- Ashenvale: first-pass outdoor encounter records committed. **0 newly verified official Elite**, **7 candidate elite-area quests**, **6 linked prerequisite groups** (plus one standalone escort). This is a candidate set, not a completed elite-rank or full physical-location audit. Phantim and Emeraldon outdoor elite NPCs exist in the NPC database, but no matching qualifying quest objective was established from the inspected quest records.
 - Arathi Highlands: physical-objective expansion committed. 16 previously Elite-listed outdoor records and 7 additional elite-area records; quest chains already tracked in Chains.lua, with distinct chain-group total not yet independently validated. Removed Alterac Crown of Will duplicates and city-only delivery records from the Arathi/Hillsbrad source. No in-game testing yet.
 - Ahn'Qiraj: skipped (raid-only), 0 outdoor quests.
 - Alterac Mountains: expanded audit committed (zone data and chain steps). **5 officially Elite**, **5 additional elite-area quests**, **7 chain groups tracked** (Crushridge, Crown of Will, Durnholde/Perenolde, Assassin's Contract, Horde Baron Vardus, Dark Council, Rogue relics). Some objective coordinates and eligibility classifications require in-game confirmation; this is not a guarantee of exhaustive coverage.
