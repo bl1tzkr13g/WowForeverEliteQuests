@@ -45,6 +45,17 @@ end
 function ns.SetPickupWaypoint(rec)
  local x,y=rec.gx,rec.gy
  local mapID=rec.pickupMapID
+ -- Resolve zone map IDs for the Classic client rather than assuming retail IDs.
+ if C_Map and C_Map.GetMapChildrenInfo then
+  local wanted=rec.pickupZone or rec.zone
+  local function findZone(root)
+   local children=C_Map.GetMapChildrenInfo(root,Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3,true) or {}
+   for _,info in ipairs(children) do
+    if info.name==wanted then return info.mapID end
+   end
+  end
+  if wanted then mapID=findZone(12) or findZone(13) or mapID end
+ end
  if type(x)~="number" or type(y)~="number" or not mapID then
   print("|cffffcc66Elite Quests:|r No verified quest pickup waypoint for "..(rec.name or "this quest"))
   return false
