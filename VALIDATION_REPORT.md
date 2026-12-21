@@ -45,6 +45,15 @@ This report distinguishes changes **actually made** from verification still requ
 - Updated quest name handling to support escaped quotes and aligned quest 176's title with the upstream `WANTED: "Hogger"` spelling. A subsequent workflow run is needed to confirm the remaining mismatch is cleared.
 - Still outstanding: 57 provisional elite-area classification reviews and 3 allowlist entries not matched to parsed zone records.
 
+### Source-evidence candidate triage
+
+- Cross-checked the **57** flagged provisional elite-area records against ForeverGuide QuestDB and NpcDB objective fields.
+- **23** unsupported candidates deferred from the active outdoor quest list: **17** escort, placement, or reagent-turn-in quests without demonstrated elite combat, plus **6** quests whose explicitly linked kill targets have NPC `rank=0` in the source.
+- Preserved all deferred quest IDs, names, evidence and reinstatement conditions in `DEFERRED_CANDIDATES.md`; the upstream data and existing chain metadata were not deleted.
+- The other **34** originally flagged candidates remain provisional. They require direct objective target, outdoor spawn and/or official Elite flag evidence; this pass does **not** certify them.
+- Resolved the **3** former `allowlist_without_zone_record` findings as legitimate chain-only metadata (695, 697, 646), rather than creating misleading outdoor combat records. The validator now separately reports `chain_only_allowlist_ids`.
+- A successful GitHub Actions run is required to confirm final issue counts following these changes.
+
 ### Data quality findings requiring additional evidence
 
 - **Official Elite status:** The allowlist originates from earlier Forever quest-index research; not all entries have independently retained primary-source evidence. The UI intentionally calls them **Elite-listed**, not source-certified.
