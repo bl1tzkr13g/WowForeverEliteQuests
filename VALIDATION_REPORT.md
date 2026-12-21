@@ -1,3 +1,15 @@
+## Quest pickup cleanup completed — December 21, 2026
+
+Both requested passes were implemented and committed, with no in-game testing requested.
+
+**28 object-started quests:** `ObjectStarterBatch.lua` maps QuestDB `sobj` to ObjectDB `starts`, using the actual gameobject name and a source spawn coordinate. Six quests have multiple valid gameobjects; their alternative locations are retained in `pickupAlternates`. The UI displays alternate pickup locations. Gameobject coordinates are zone coordinates, not WoW client UI map IDs.
+
+**Remaining pickup metadata:** `SupplementalPickupBatch.lua` adds 25 NPC quest starters (22 keyed and 3 unkeyed NpcDB spawn formats) with source coordinates. `ItemStarterBatch.lua` identifies 11 item-started quests, labels them as item drops rather than NPC quest givers, and provides one observed source mob spawn (or the verified journal object location for quest 1100). Sample mob waypoints are **not** guaranteed spawns. Hidden legacy Smotts quests 614 and 618 were replaced in the curated Stranglethorn list with active Forever IDs 8551 and 8554, with actual NPC pickup coordinates and objective locations.
+
+**CI results:** run `50710844810` completed successfully and reported **zero pickup_metadata_incomplete** and **zero object_starter_needs_review**. It still reported **217 objective_coordinates_missing** and **30 unverified_elite_area** across all curated/provisional records. One source-title discrepancy for quest 5147 remains, plus an escaped-apostrophe mismatch for quest 8551 which was corrected immediately afterward.
+
+**Caveats:** Static source-backed pickup coverage is not a substitute for verifying every Wowhead coordinate or an in-game waypoint test. Source NPC sample spawn coordinates are labeled accordingly; 217 missing objective waypoints remain a separate follow-up task.
+
 ### Completed expanded audit results (GitHub Actions 50708310516)
 
 The corrected validator completed successfully. It reported:
