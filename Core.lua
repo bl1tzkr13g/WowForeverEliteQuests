@@ -6,13 +6,38 @@ local function safeCall(fn, ...)
  if ok then return value end
 end
 function ns.Level() return UnitLevel("player") or 1 end
-function ns.Completed(rec)
- if not rec.id then return false end
- if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
-  return safeCall(C_QuestLog.IsQuestFlaggedCompleted,rec.id) == true
+-- Saved per character, so marking a quest on one alt never changes another.
+local function manualMarks()
+ if type(ForeverEliteQuestsDB)~="table" then ForeverEliteQuestsDB={} end
+ if type(ForeverEliteQuestsDB.manualCompleted)~="table" then ForeverEliteQuestsDB.manualCompleted={} end
+ local character=(UnitGUID and UnitGUID("player")) or ((UnitName("player") or "Unknown").."-"..(GetRealmName and GetRealmName() or "Unknown"))
+ if type(ForeverEliteQuestsDB.manualCompleted[character])~="table" then
+  ForeverEliteQuestsDB.manualCompleted[character]={}
  end
- if IsQuestFlaggedCompleted then return safeCall(IsQuestFlaggedCompleted,rec.id)==true end
+ return ForeverEliteQuestsDB.manualCompleted[character]
+end
+function ns.AutoCompleted(rec)
+ if not rec or not rec.id then return false end
+ if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
+  if safeCall(C_QuestLog.IsQuestFlaggedCompleted,rec.id)==true then return true end
+ end
+ if IsQuestFlaggedCompleted then
+  if safeCall(IsQuestFlaggedCompleted,rec.id)==true then return true end
+ end
  return false
+end
+function ns.ManuallyCompleted(rec)
+ return rec and rec.id and manualMarks()[tostring(rec.id)]==true or false
+end
+function ns.Completed(rec)
+ return ns.AutoCompleted(rec) or ns.ManuallyCompleted(rec)
+end
+function ns.ToggleManualCompleted(rec)
+ if not rec or not rec.id then return false end
+ local marks=manualMarks()
+ local key=tostring(rec.id)
+ if marks[key] then marks[key]=nil else marks[key]=true end
+ return marks[key]==true
 end
 function ns.InLog(rec)
  if not rec.id then return false end
@@ -33,7 +58,8 @@ function ns.InLog(rec)
  return false
 end
 function ns.Status(rec)
- if ns.Completed(rec) then return "Complete" end
+ if ns.AutoCompleted(rec) then return "Completed (WoW)" end
+ if ns.ManuallyCompleted(rec) then return "Completed (manual)" end
  if ns.InLog(rec) then return "In log" end
  if rec.min and ns.Level()<rec.min then return "Too low" end
  if not rec.id then return "Unverified" end
