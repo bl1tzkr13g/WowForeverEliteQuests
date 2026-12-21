@@ -103,6 +103,9 @@ def main():
                     # Lua quest strings can contain escaped quotes (e.g. WANTED: \\"Hogger\\" ).
                     name_match=re.search(r'\bn="((?:\\.|[^"\\])*)"',q)
                     source_name=name_match.group(1).replace('\\"','"').replace('\\\\','\\') if name_match else None
+                    if re.search(r"(?:^|,)sobj=\\{",q):
+                        if re.search(r'\\bgiver\\s*=\\s*"[^"]+"',r["raw"]):
+                            issue("review","object_starter_needs_review",r["file"],f"{r['id']}: QuestDB sobj=; verify poster/object is the actual Get target")
                     for field,sourcefield in (("level","lvl"),("min","req")):
                         actual=re.search(r"\\b"+field+r"\\s*=\\s*(\\d+)",r["raw"])
                         upstream=re.search(r"(?:^|,)"+sourcefield+r"=(\\d+)(?:,|$)",q)
@@ -123,7 +126,7 @@ def main():
     args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="issues"},indent=2))
     for item in issues:
-        if item["code"] in ("quest_name_mismatch","quest_level_mismatch","quest_min_mismatch","allowlist_without_zone_or_chain"):
+        if item["code"] in ("quest_name_mismatch","quest_level_mismatch","quest_min_mismatch","object_starter_needs_review","allowlist_without_zone_or_chain"):
             print("REVIEW {}: {}: {}".format(item["code"],item["file"],item["detail"]))
     if any(i["severity"]=="error" for i in issues):sys.exit(1)
 
