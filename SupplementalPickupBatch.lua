@@ -2,6 +2,9 @@ local _,ns=...
 -- Supplementary verified NPC starters, matched by QuestDB snpc to NpcDB starts[] and spawn.
 -- Never overwrite an already-curated pickup; object starters are loaded afterward.
 local p={
+ [314]={giver="Rudra Amberstill",gx=63.1,gy=49.9,pickupZone="Dun Morogh"},
+ [98326]={giver="Gretta Ganter",gx=31.5,gy=44.7,pickupZone="Dun Morogh"},
+ [99161]={giver="Father Gavin",gx=57.7,gy=44.9,pickupZone="Dun Morogh"},
  [530]={giver="Raleigh Andrean",gx=62,gy=42.8,pickupZone="Undercity"},
  [500]={giver="Marshal Redpath",gx=49.5,gy=58.7,pickupZone="Hillsbrad Foothills"},
  [504]={giver="Marshal Redpath",gx=49.5,gy=58.7,pickupZone="Hillsbrad Foothills"},
