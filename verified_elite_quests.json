@@ -1,0 +1,13 @@
+{
+  "description": "Externally verified elite quest IDs. Each must have a loaded quest record. This is a growing coverage ledger, not a complete Wowhead Forever elite catalog.",
+  "quests": [
+    {
+      "id": 5151,
+      "name": "Hypercapacitor Gizmo",
+      "zone": "Thousand Needles",
+      "source": "https://www.wowhead.com/forever/quest=5151/hypercapacitor-gizmo",
+      "type": "Elite",
+      "verified": "2026-12-20"
+    }
+  ]
+}
