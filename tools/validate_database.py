@@ -93,6 +93,21 @@ def main():
     for id,n in collections.Counter(allow).items():
         if n>1:issue("warning","duplicate_allowlist_id","EliteOnly.lua",f"{id} appears {n} times")
     ids={r["id"] for r in records}
+    # Independent coverage ledger: source QuestDB flags are NOT elite proof.
+    # Every externally confirmed elite quest must be represented in a loaded file.
+    ledger_path=root/"verified_elite_quests.json"
+    verified_elite=[]
+    if ledger_path.is_file():
+        ledger=json.loads(ledger_path.read_text(encoding="utf-8"))
+        verified_elite=ledger.get("quests",[])
+        for entry in verified_elite:
+            qid=entry["id"]
+            if qid not in ids:
+                issue("error","verified_elite_missing","verified_elite_quests.json",
+                      f"externally confirmed elite quest {qid} ({entry.get('name','')}) has no loaded record")
+            if not entry.get("source"):
+                issue("warning","verified_elite_missing_source","verified_elite_quests.json",
+                      f"quest {qid} has no independent evidence URL")
     chains=(root/"Chains.lua").read_text(encoding="utf-8")
     chainids={int(i) for i in re.findall(r'\[(\d+)\]\s*=\s*\{\s*id\s*=',chains)}
     # Other chain files use both ns.chainSteps[id] and list-driven local steps.
@@ -132,7 +147,7 @@ def main():
         issue("review","upstream_not_supplied","ForeverGuide","Run --source-dir to validate quest existence and names against a local QuestDB; NPC ranks require objective-level review")
     result={"scope":"static loaded addon records; not a full in-game quest/objective verification",
             "loaded_lua_files":len(loaded),"records_parsed":len(records),
-            "unique_quest_ids":len(ids),"curated_zone_records":sum(r["file"].startswith("Zones/") for r in records),"provisional_seed_records":sum(not r["file"].startswith("Zones/") for r in records),"allowlist_entries":len(allow),
+            "unique_quest_ids":len(ids),"verified_elite_ledger_entries":len(verified_elite),"curated_zone_records":sum(r["file"].startswith("Zones/") for r in records),"provisional_seed_records":sum(not r["file"].startswith("Zones/") for r in records),"allowlist_entries":len(allow),
             "allowlist_unique":len(set(allow)),"chain_only_allowlist_ids":chain_only_allowlist,"chain_ids_detected":len(chainids),
             "issues_by_code":dict(collections.Counter(i["code"] for i in issues)),
             "issues":issues}
