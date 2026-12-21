@@ -40,13 +40,47 @@ function ns.Status(rec)
  if rec.prereq then return "Check prerequisites" end
  return "Level eligible"
 end
-function ns.OpenMap(rec, pickup)
- if ToggleWorldMap then ToggleWorldMap() end
- local text=pickup and (rec.giver.." / "..rec.pickup) or (rec.subzone.." / "..rec.zone)
- local x=pickup and rec.gx or rec.x
- local y=pickup and rec.gy or rec.y
- print("|cffffcc66Elite Quests:|r "..text.." (~"..tostring(x or "?")..", "..tostring(y or "?")..")")
+-- Place a real pickup waypoint; TomTom takes priority when installed.
+-- Blizzard's built-in user waypoint is the fallback.
+function ns.SetPickupWaypoint(rec)
+ local x,y=rec.gx,rec.gy
+ local mapID=rec.pickupMapID
+ if type(x)~="number" or type(y)~="number" or not mapID then
+  print("|cffffcc66Elite Quests:|r No verified quest pickup waypoint for "..(rec.name or "this quest"))
+  return false
+ end
+ local label="Get: "..(rec.giver or rec.name or "Quest")
+ if TomTom and type(TomTom.AddWaypoint)=="function" then
+  local ok=pcall(TomTom.AddWaypoint,TomTom,mapID,x/100,y/100,{title=label,persistent=false,minimap=true,world=true})
+  if ok then
+   print("|cffffcc66Elite Quests:|r Waypoint: "..label)
+   return true
+  end
+ end
+ if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
+  local point=UiMapPoint.CreateFromCoordinates(mapID,x/100,y/100)
+  if point then
+   local ok=pcall(C_Map.SetUserWaypoint,point)
+   if ok then
+    if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+     pcall(C_SuperTrack.SetSuperTrackedUserWaypoint,true)
+    end
+    print("|cffffcc66Elite Quests:|r Waypoint: "..label)
+    return true
+   end
+  end
+ end
+ print("|cffffcc66Elite Quests:|r Waypoint API unavailable. /way "..string.format("%.1f %.1f",x,y).." "..label)
+ return false
 end
+function ns.OpenMap(rec, pickup)
+ if pickup then
+  return ns.SetPickupWaypoint(rec)
+ end
+ if ToggleWorldMap then ToggleWorldMap() end
+ print("|cffffcc66Elite Quests:|r Objective: "..(rec.subzone or rec.zone or "?").." ("..tostring(rec.x or "?")..", "..tostring(rec.y or "?")..")")
+end
+
 SLASH_FOREVERELITE1="/elite"
 SLASH_FOREVERELITE2="/feq"
 SlashCmdList.FOREVERELITE=function() ns.Toggle() end
