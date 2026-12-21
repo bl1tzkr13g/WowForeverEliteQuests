@@ -2,7 +2,7 @@ local _, ns = ...
 -- WoW Forever Wowhead Type: Elite; objective in The Barrens.
 -- Horde and Alliance have distinct quest IDs for the same encounter.
 ns.AddRecords({
- {id=92706,level=20,min=15,name="WANTED: Bruuz",zone="The Barrens",subzone="Ratchet coast",questType="eliteNPC",notes="Forever quest to recover dorsal fin from elite Bruuz (209797)."},
+ {id=92706,level=20,min=15,name="WANTED: Bruuz",zone="The Barrens",subzone="Ratchet coast",questType="elite",giver="WANTED poster",pickup="Ratchet, The Barrens",pickupZone="The Barrens",gx=62.6,gy=37.5,x=65.1,y=39.1,turnin="Gazlowe",turninX=62.7,turninY=36.2,notes="Accept from the WANTED poster in Ratchet (62.6, 37.5); defeat elite shark Bruuz off the Ratchet coast (around 65.1, 39.1); turn in to Gazlowe (62.7, 36.2). Source: Wowhead Forever quest 92706."},
  {id=873,level=27,min=10,name="Isha Awak",zone="The Barrens",subzone="Northwatch coast",questType="eliteArea",notes="Kill Isha Awak; requires Mahren Skyseer (874); rank unverified."},
  {id=852,level=19,min=11,name="Hezrul Bloodmark",zone="The Barrens",subzone="Centaur camps",questType="eliteArea",notes="Kill Hezrul; requires Verog the Dervish (851); rank unverified."},
 
