@@ -174,6 +174,7 @@ refresh=function()
    local levelText=r.level and tostring(r.level) or "?"
    local minText=r.min and tostring(r.min) or "?"
    local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%s / level %s / min %s]|r\n|cff9bdbbc%s|r\nGet: %s\nObjective: %s (%s)",r.name,category,levelText,minText,status,pickup,r.subzone,pos(r.x,r.y))
+   if r.pickupAlternates then msg=msg.."\nAlternate Get: "..r.pickupAlternates end
    local chain=ns.ChainFor and ns.ChainFor(r.id) or {}
    if #chain>1 then
     msg=msg.."\n|cffffd477Required chain ("..(#chain-1).." prerequisites):|r"
