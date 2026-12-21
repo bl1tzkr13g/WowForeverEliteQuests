@@ -156,7 +156,7 @@ refresh=function()
    -- same quest ID with the NPC and coordinates. Resolve by ID at render time.
    local step=r.id and ns.chainSteps and ns.chainSteps[r.id] or nil
    local function known(v)
-    return type(v)=="string" and v~="" and v~="Unknown" and v~="Unverified" and v~="Unmapped Forever Zone"
+    return type(v)=="string" and v~="" and v~="Unknown" and v~="Unverified" and v~="Unmapped Forever Zone" and not v:lower():find("needs confirmation",1,true) and not v:lower():find("unverified",1,true)
    end
    local giver=known(r.giver) and r.giver or (step and known(step.giver) and step.giver) or nil
    local pickupZone=known(r.pickup) and r.pickup or (step and known(step.pickup) and step.pickup) or nil
@@ -164,7 +164,7 @@ refresh=function()
    if (type(gx)~="number" or type(gy)~="number") and step then gx,gy=step.gx,step.gy end
    local pickup
    if giver then
-    pickup=giver.." — "..(pickupZone or (type(gx)=="number" and type(gy)=="number" and r.zone) or "pickup area not mapped").." ("..pos(gx,gy)..")"
+    pickup=giver.." — "..(pickupZone or "pickup zone not verified").." ("..pos(gx,gy)..")"
    elseif pickupZone then
     pickup="Quest starts in "..pickupZone.." ("..pos(gx,gy).."); giver not verified"
    else
