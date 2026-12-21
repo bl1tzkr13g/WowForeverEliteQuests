@@ -2,6 +2,12 @@ local _,ns=...
 -- Verified object starters: ForeverGuide QuestDB sobj -> ObjectDB starts[id] and spawn.
 -- An object starter is not an NPC giver; use the actual clickable gameobject.
 local starters={
+ [566]={giver="WANTED",gx=62.6,gy=20.8,pickupZone="Hillsbrad Foothills",pickup="Tarren Mill, Hillsbrad Foothills",pickupMapID=267,objectID=1763,alternates="Another WANTED board at 62.6, 20.7"},
+ [176]={giver="Wanted Poster",gx=24.6,gy=74.7,pickupZone="Elwynn Forest",pickup="Elwynn Forest",pickupMapID=12,objectID=68,alternates="Second Wanted Poster at 24.6, 78.2"},
+ [567]={giver="Dangerous!",gx=62.6,gy=19.7,pickupZone="Hillsbrad Foothills",pickup="Tarren Mill, Hillsbrad Foothills",pickupMapID=267,objectID=2008,alternates="Second Dangerous! notice at 62.5, 19.8"},
+ [2781]={giver="Wanted Poster",gx=66.8,gy=22.3,pickupZone="Tanaris",pickup="Tanaris",pickupMapID=440,objectID=142122,alternates="Second Wanted Poster at 51.8, 27.0"},
+ [2875]={giver="Wanted Poster",gx=66.8,gy=22.3,pickupZone="Tanaris",pickup="Tanaris",pickupMapID=440,objectID=142122,alternates="Second Wanted Poster at 51.8, 27.0"},
+ [474]={giver="Dragonmaw Catapult",gx=47.5,gy=47,pickupZone="Wetlands",pickup="Wetlands",pickupMapID=11,objectID=1609},
  [684]={giver="Wanted Board",gx=46,gy=47.8,pickupZone="Arathi Highlands",pickup="Arathi Highlands",pickupMapID=45,objectID=2713},
  [685]={giver="Wanted Board",gx=46,gy=47.8,pickupZone="Arathi Highlands",pickup="Arathi Highlands",pickupMapID=45,objectID=2713},
  [652]={giver="Stone of Inner Binding",gx=36.2,gy=57.4,pickupZone="Arathi Highlands",pickup="Arathi Highlands",pickupMapID=45,objectID=2702},
@@ -34,5 +40,6 @@ for _,rec in ipairs(ns.records or {}) do
   rec.pickupZone=s.pickupZone
   rec.pickupMapID=s.pickupMapID
   rec.starterObjectID=s.objectID
+  rec.pickupAlternates=s.alternates
  end
 end
