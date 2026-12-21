@@ -189,7 +189,16 @@ refresh=function()
    elseif r.prereq then
     msg=msg.."\nPrerequisites not fully verified: "..r.prereq
    end
-   local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0))
+   local followups=ns.chainFollowups and ns.chainFollowups[r.id] or nil
+   if followups and #followups>0 then
+    msg=msg.."\n|cffffd477Next in chain:|r"
+    for _,nextID in ipairs(followups) do
+     local nextStep=ns.chainSteps and ns.chainSteps[nextID]
+     local nextName=(ns.questNames and ns.questNames[nextID]) or (nextStep and nextStep.name) or ("Quest "..nextID)
+     msg=msg.."\n"..nextName.." (#"..nextID..") [follow-up] — "..(nextStep and ns.Status(nextStep) or "Not tracked")
+    end
+   end
+   local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0)+(followups and (#followups+1)*17 or 0))
    b:SetHeight(height)
    b.label:SetText(msg)
    b:RegisterForClicks("LeftButtonUp","RightButtonUp")
