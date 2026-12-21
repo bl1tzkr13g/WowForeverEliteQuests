@@ -152,7 +152,24 @@ refresh=function()
     if type(x)=="number" and type(y)=="number" then return string.format("%.1f, %.1f",x,y) end
     return "coordinates unverified"
    end
-   local pickup=(r.giver or "Unknown").." — "..(r.pickup or "Unknown").." ("..pos(r.gx,r.gy)..")"
+   -- Zone entries often omit giver/pickup while Chains.lua contains the
+   -- same quest ID with the NPC and coordinates. Resolve by ID at render time.
+   local step=r.id and ns.chainSteps and ns.chainSteps[r.id] or nil
+   local function known(v)
+    return type(v)=="string" and v~="" and v~="Unknown" and v~="Unverified" and v~="Unmapped Forever Zone"
+   end
+   local giver=known(r.giver) and r.giver or (step and known(step.giver) and step.giver) or nil
+   local pickupZone=known(r.pickup) and r.pickup or (step and known(step.pickup) and step.pickup) or nil
+   local gx,gy=r.gx,r.gy
+   if (type(gx)~="number" or type(gy)~="number") and step then gx,gy=step.gx,step.gy end
+   local pickup
+   if giver then
+    pickup=giver.." — "..(pickupZone or (type(gx)=="number" and type(gy)=="number" and r.zone) or "pickup area not mapped").." ("..pos(gx,gy)..")"
+   elseif pickupZone then
+    pickup="Quest starts in "..pickupZone.." ("..pos(gx,gy).."); giver not verified"
+   else
+    pickup="Quest giver not verified; objective area: "..(r.subzone or r.zone)
+   end
    local category=(ns.IsConfirmedElite and ns.IsConfirmedElite(r)) and "Elite-listed (allowlist)" or (r.questType=="eliteNPC" and "Elite NPC encounter (candidate)" or "Elite-area candidate")
    local levelText=r.level and tostring(r.level) or "?"
    local minText=r.min and tostring(r.min) or "?"
