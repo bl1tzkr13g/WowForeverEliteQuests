@@ -37,6 +37,14 @@ This report distinguishes changes **actually made** from verification still requ
 - **178 zone records enriched with QuestDB level/minimum-level fields**, spanning 43 zone files. Values were read from `lvl` and `req` fields; no level values were guessed. Records already containing both values were left unchanged.
 - This cleanup is **not** certification of elite rank, coordinates, or official quest type. The earlier 57 duplicate warnings and 153 missing-level warnings were measured before these commits. Refer to a newer workflow run for the updated counts; remaining duplicate research overlaps must be reviewed, not silently erased.
 
+### Duplicate reconciliation — follow-up
+
+- Removed 41 further provisional records from `WowheadElite.lua`, `Candidates.lua`, and `EliteIndexBatch.lua` whose quest IDs were already represented in detailed zone files.
+- Removed two duplicated Hillsbrad objectives (541 and 547) from the older `ArathiHillsbrad.lua` file and preserved giver/pickup metadata in the dedicated `HillsbradFoothills.lua` records.
+- **GitHub Actions run 50699825364 succeeded with no `duplicate_id_zone` findings.** This confirms the previous 42 duplicate groups are resolved according to the static ID+zone check; it does not certify the remaining records' physical objectives.
+- Updated quest name handling to support escaped quotes and aligned quest 176's title with the upstream `WANTED: "Hogger"` spelling. A subsequent workflow run is needed to confirm the remaining mismatch is cleared.
+- Still outstanding: 57 provisional elite-area classification reviews and 3 allowlist entries not matched to parsed zone records.
+
 ### Data quality findings requiring additional evidence
 
 - **Official Elite status:** The allowlist originates from earlier Forever quest-index research; not all entries have independently retained primary-source evidence. The UI intentionally calls them **Elite-listed**, not source-certified.
