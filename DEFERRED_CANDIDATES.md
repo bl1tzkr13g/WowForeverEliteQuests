@@ -1,8 +1,8 @@
 # Deferred outdoor elite-area candidates
 
-These **22 quest records** were removed from the active `Zones/*.lua` database during the December 20 source-evidence review. They were **not deleted from the upstream quest database** and can be reinstated after direct evidence of a qualifying outdoor elite encounter is found. Existing prerequisite-chain metadata was preserved.
+These **23 quest records** were removed from the active `Zones/*.lua` database during the December 20 source-evidence review. They were **not deleted from the upstream quest database** and can be reinstated after direct evidence of a qualifying outdoor elite encounter is found. Existing prerequisite-chain metadata was preserved.
 
-## No independently established elite combat (16)
+## No independently established elite combat (17)
 
 | Quest ID | Quest | Reason for deferral |
 |---:|---|---|
@@ -23,8 +23,6 @@ These **22 quest records** were removed from the active `Zones/*.lua` database d
 | 4904 | Free at Last | Escort; elite attackers not established |
 | 4245 | Chasing A-Me 01 | Escort; elite attackers not established |
 | 4901 | Guardians of the Altar | Escort; elite attackers not established |
-
-**Correction:** This section contains **17** quests, not 16. The overall deferred total is **23** (17 plus six below).
 
 ## Objective NPC recorded as normal rank (6)
 
