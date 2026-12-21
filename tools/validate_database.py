@@ -35,9 +35,9 @@ def main():
             if not re.search(r'\{\s*id\s*=\s*\d+',line): continue
             mid=re.search(r'\bid\s*=\s*(\d+)',line)
             zone=re.search(r'\bzone\s*=\s*"([^"]+)"',line)
-            name=re.search(r'\bname\s*=\s*"([^"]+)"',line)
+            name=re.search(r'\bname\s*=\s*"((?:\\.|[^"\\])*)"',line)
             if not mid: continue
-            item=dict(id=int(mid.group(1)),zone=zone.group(1) if zone else None,name=name.group(1) if name else None,file=path,line=line_no)
+            item=dict(id=int(mid.group(1)),zone=zone.group(1) if zone else None,name=name.group(1).replace('\\\"','"').replace('\\\\','\\') if name else None,file=path,line=line_no)
             records.append(item)
             if not zone or not name: issue("warning","missing_required_field",path,f"line {line_no}, quest {item['id']}")
             if "eliteArea" in line and re.search(r'unverified|not confirmed|rank unverified|no elite combat|reagent turn-in|noncombat',line,re.I):
