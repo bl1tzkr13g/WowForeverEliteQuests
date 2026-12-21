@@ -64,7 +64,7 @@ wheel(zonesFrame,zonesContent)
 wheel(areasFrame,areasContent)
 wheel(questsFrame,questsContent)
 local footer=font(root,19,-532,11,{.75,.7,.58})
-footer:SetText("/elite to toggle  |  Click a quest to waypoint its Get location; Shift-click for objective map")
+footer:SetText("Left-click: Get waypoint  |  Shift-click: objective map  |  Right-click: mark complete / undo")
 local zoneButtons,areaButtons,questButtons={},{},{}
 local selectedZone,selectedArea=nil,nil
 local function clearButtons(buttons)
@@ -188,8 +188,17 @@ refresh=function()
    local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0))
    b:SetHeight(height)
    b.label:SetText(msg)
-   b:SetScript("OnClick",function()
-    if IsShiftKeyDown() then ns.OpenMap(r,false) else ns.OpenMap(r,true) end
+   b:RegisterForClicks("LeftButtonUp","RightButtonUp")
+   b:SetScript("OnClick",function(_,button)
+    if button=="RightButton" then
+     local marked=ns.ToggleManualCompleted(r)
+     print("|cffffcc66Elite Quests:|r "..r.name..(marked and " marked completed manually." or " manual completion cleared."))
+     refresh()
+     return
+    end
+    if IsShiftKeyDown() then ns.OpenMap(r,false) else
+     ns.OpenMap({id=r.id,name=r.name,giver=giver,pickup=pickupZone,gx=gx,gy=gy,pickupMapID=r.pickupMapID or (step and step.pickupMapID),pickupZone=r.pickupZone or pickupZone,zone=r.zone},true)
+    end
     if r.notes then print("|cffffcc66Elite Quests:|r "..r.notes) end
    end)
    qy=qy+height+4
