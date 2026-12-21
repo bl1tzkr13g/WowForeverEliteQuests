@@ -21,16 +21,39 @@ ns.records = {
  {zone="Stranglethorn Vale",subzone="Lake Nazferiti / Southeastern Jungle",x=38,y=35,name="Big Game Hunter",level=43,min=28,elite=true,giver="Hemet Nesingwary",pickup="Nesingwary's Expedition",gx=35.7,gy=10.8,prereq="Mastery chains"},
  {zone="Stranglethorn Vale",subzone="Southern STV / Venture Co. & Mistvale Valley",x=32,y=66,name="Mok'thardin's Enchantment (Part 4)",level=41,min=33,elite=true,giver="Far Seer Mok'thardin",pickup="Grom'gol Base Camp",gx=32,gy=29.2},
 }
+-- Merge duplicate ID+objective-zone records without losing useful source metadata.
+-- Zone-specific records load before provisional index records in the TOC.
+-- Never replace verified objective locations with catalog-only placeholders.
+local function isKnown(v)
+ return v ~= nil and v ~= "" and v ~= "Unverified"
+end
 function ns.AddRecords(extra)
  for _, r in ipairs(extra or {}) do
   if type(r)=="table" and r.zone and r.subzone and r.name then
-   local duplicate=false
+   local existingMatch
    if r.id then
     for _, existing in ipairs(ns.records) do
-     if existing.id == r.id and existing.zone == r.zone then duplicate=true;break end
+     if existing.id == r.id and existing.zone == r.zone then
+      existingMatch=existing
+      break
+     end
     end
    end
-   if not duplicate then ns.records[#ns.records+1]=r end
+   if existingMatch then
+    -- A later research-index record may supply a missing level, minimum
+    -- level, giver, or source; it must not overwrite an objective's zone,
+    -- subzone, coordinates, notes, classification, or other trusted fields.
+    for _, key in ipairs({"level","min","giver","pickup","gx","gy","faction"}) do
+     if not isKnown(existingMatch[key]) and isKnown(r[key]) then
+      existingMatch[key]=r[key]
+     end
+    end
+    if not isKnown(existingMatch.source) and isKnown(r.source) then
+     existingMatch.source=r.source
+    end
+   else
+    ns.records[#ns.records+1]=r
+   end
   end
  end
 end
