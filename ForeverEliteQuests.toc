@@ -47,9 +47,9 @@ Zones/WesternPlaguelands.lua
 Zones/Westfall.lua
 Zones/Wetlands.lua
 Zones/Winterspring.lua
+Zones/Durotar.lua
 WowheadElite.lua
 Candidates.lua
-Zones/Durotar.lua
 EliteIndexBatch.lua
 EliteOnly.lua
 Chains.lua
