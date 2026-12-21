@@ -180,7 +180,11 @@ refresh=function()
     for i,step in ipairs(chain) do
      local state=ns.Status(step)
      local tag=i==#chain and " [ELITE]" or " [prerequisite]"
-     msg=msg.."\n"..i..". "..step.name..tag.." — "..state
+     local questName=(ns.questNames and ns.questNames[step.id]) or step.name
+     if not questName or questName=="" or questName:match("^Quest %d+$") then
+      questName="Quest "..tostring(step.id).." (name unverified)"
+     end
+     msg=msg.."\n"..i..". "..questName.." (#"..tostring(step.id)..")"..tag.." — "..state
     end
    elseif r.prereq then
     msg=msg.."\nPrerequisites not fully verified: "..r.prereq
