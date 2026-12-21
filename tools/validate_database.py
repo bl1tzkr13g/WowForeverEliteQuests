@@ -71,8 +71,8 @@ def main():
                 if q is None:issue("review","missing_upstream_quest",r["file"],f"{r['id']} not found in supplied QuestDB")
                 else:
                     # Lua quest strings can contain escaped quotes (e.g. WANTED: \\"Hogger\\" ).
-                    name_match=re.search(r'\bn="((?:\\\\.|[^"\\\\])*)"',q)
-                    source_name=name_match.group(1).replace('\\\\"','"').replace('\\\\\\\\','\\\\') if name_match else None
+                    name_match=re.search(r'\bn="((?:\\.|[^"\\])*)"',q)
+                    source_name=name_match.group(1).replace('\\"','"').replace('\\\\','\\') if name_match else None
                     if r["name"] and source_name and r["name"].casefold()!=source_name.casefold():
                         issue("review","quest_name_mismatch",r["file"],f"{r['id']}: {r['name']} != {source_name}")
         else:issue("error","missing_upstream_file",str(qpath),"QuestDB.lua not found")
