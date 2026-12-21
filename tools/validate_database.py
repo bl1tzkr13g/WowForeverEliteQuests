@@ -59,7 +59,7 @@ def main():
     for rec in records:
         raw=rec["raw"]
         has_giver=bool(re.search(r'\bgiver\s*=\s*"[^"]+"',raw)) or rec["id"] in pickup_by_id or rec["id"] in object_starter_ids
-        has_pickup=bool(re.search(r'\bgx\s*=\s*[\d.]+',raw) and re.search(r'\bgy\s*=\s*[\d.]+',raw)) or rec["id"] in pickup_by_id
+        has_pickup=bool(re.search(r'\bgx\s*=\s*[\d.]+',raw) and re.search(r'\bgy\s*=\s*[\d.]+',raw)) or rec["id"] in pickup_by_id or rec["id"] in object_starter_ids
         if not has_giver or not has_pickup:
             issue("review","pickup_metadata_incomplete",rec["file"],f"quest {rec['id']}: giver={has_giver}, coordinates={has_pickup}")
         if not re.search(r'\bx\s*=\s*[\d.]+',raw) or not re.search(r'\by\s*=\s*[\d.]+',raw):
