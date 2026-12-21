@@ -307,6 +307,15 @@ ns.chainSteps={
  [98310]={id=98310,name="Gleaning Our Future",level=32,min=24,pre={98216},giver="Prospector Whelgar",pickup="Wetlands",gx=38.8,gy=52.4,},
  [98477]={id=98477,name="Unstable Magic",level=60,min=48,pre={},giver="Nuara Tremorhoof",pickup="Mulgore",gx=33.5,gy=22.7,},
 }
+-- The Barrens: complete Regthar Deathgate sequence from ForeverGuide QuestDB.
+-- Kolkar Leaders (850) -> Verog the Dervish (851) -> Hezrul Bloodmark (852)
+-- -> Counterattack! (4021). Counterattack is a follow-up, not a prerequisite.
+ns.chainSteps[850]={id=850,name="Kolkar Leaders",level=16,min=11,pre={},giver="Regthar Deathgate",pickup="The Barrens",gx=45.3,gy=28.4}
+ns.chainSteps[851]={id=851,name="Verog the Dervish",level=18,min=11,pre={850},giver="Regthar Deathgate",pickup="The Barrens",gx=45.3,gy=28.4}
+ns.chainSteps[852]={id=852,name="Hezrul Bloodmark",level=19,min=11,pre={851},giver="Regthar Deathgate",pickup="The Barrens",gx=45.3,gy=28.4}
+ns.chainSteps[4021]={id=4021,name="Counterattack!",level=20,min=11,pre={852},giver="Regthar Deathgate",pickup="The Barrens",gx=45.3,gy=28.4}
+ns.chainFollowups=ns.chainFollowups or {}
+ns.chainFollowups[852]={4021}
 function ns.ChainFor(id)
  local result,visiting,added={},{},{}
  local function walk(q)
