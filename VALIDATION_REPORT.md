@@ -1,3 +1,16 @@
+### Completed expanded audit results (GitHub Actions 50708310516)
+
+The corrected validator completed successfully. It reported:
+- **64** quest records with incomplete pickup metadata after the six source-backed enrichment batches.
+- **220** quest records with no explicit objective coordinates.
+- **28** object-started quests needing poster/gameobject pickup review.
+- **30** provisional elite-area records still requiring encounter evidence.
+- **7** source-level discrepancies (3 quest levels, 4 minimum levels), **all corrected** in `Zones/Ashenvale.lua` for IDs 1012, 1017, 1031, 6621 and 6641.
+- **1** remaining quest-title discrepancy: 5147, for which the current Wowhead Forever title differs from ForeverGuide's older QuestDB label.
+- No invalid coordinate-range findings, no duplicate-ID/zone findings, and no remaining malformed Hogger quote warning in that run.
+
+These are **record-level issue counts** across curated and provisional records, not 64+220 distinct quests. Missing objective coordinates must be sourced rather than guessed. The fixes to Ashenvale require a follow-up workflow run.
+
 ## Full quest-record consistency pass — December 21
 
 The static validator now examines **every loaded zone and provisional quest record**, rather than only duplicate IDs and elite classification. It cross-checks source quest names, quest level and minimum level, checks for malformed Lua quote escapes, identifies object-started quests (wanted signs/posters), validates coordinate ranges, and inventories missing **Get** and **Objective** metadata after all six pickup batches.
