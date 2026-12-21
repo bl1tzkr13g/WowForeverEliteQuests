@@ -18,9 +18,7 @@ ns.AddRecords({
  {id=644,name="Sigil of Trollbane",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
  {id=645,name="Trol'kalar",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
  {id=656,name="Summoning the Princess",level=50,min=30,zone="Arathi Highlands",subzone="Shards of Myzrael",giver="Theldurin the Lost",pickup="Pickup location needs confirmation",gx=51.4,gy=76.9,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
- {id=541,name="Battle of Hillsbrad",level=30,min=19,zone="Hillsbrad Foothills",subzone="Hillsbrad Fields / Southshore",giver="High Executor Darthalia",pickup="Hillsbrad Foothills",gx=62.3,gy=20.5,x=69,y=78.2,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
  {id=517,name="Elixir of Agony",level=30,min=24,zone="Hillsbrad Foothills",subzone="Tarren Mill / Hillsbrad Fields",giver="Apothecary Lydon",pickup="Hillsbrad Foothills",gx=61.4,gy=19.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
- {id=547,name="Humbert's Sword",level=30,min=26,zone="Hillsbrad Foothills",subzone="Dun Garok",giver="Deathguard Humbert",pickup="Hillsbrad Foothills",gx=62.8,gy=20.2,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
  {id=540,name="Preserving Knowledge",level=38,min=20,zone="Hillsbrad Foothills",subzone="Alterac Ruins / Hillsbrad route",giver="Loremaster Dibbs",pickup="Hillsbrad Foothills",gx=50.6,gy=57.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
 
  -- Additional physically located outdoor objectives in Arathi, not just quest-log zone labels.
