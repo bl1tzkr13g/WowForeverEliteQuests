@@ -1,6 +1,7 @@
 local _, ns = ...
 -- Physical outdoor objectives, with provisional elite-area classifications.
 ns.AddRecords({
+ {id=5151,level=30,min=24,name="Hypercapacitor Gizmo",zone="Thousand Needles",subzone="Wrecked caravan — Panther Cage",questType="eliteNPC",giver="Wizlo Bearingshiner",pickup="Whitereach Post, Thousand Needles",pickupZone="Thousand Needles",gx=21.4,gy=32.5,x=22.8,y=24.6,faction="Horde",notes="Open the Panther Cage with the supplied Panther Cage Key, defeat the elite Enraged Panther and loot the Hypercapacitor Gizmo. Return to Wizlo Bearingshiner at 21.4, 32.5. No prerequisite documented. Sources: Wowhead Forever quest 5151; ForeverGuide/Forever quest maps."},
  {id=1151,level=30,min=25,name="Test of Strength",zone="Thousand Needles",subzone="Thousand Needles — Rok'Alim",questType="eliteNPC",giver="Dorn Plainstalker",pickup="Dorn Plainstalker cave, Thousand Needles",gx=54.0,gy=41.5,pickupMapID=64,notes="Kill elite Rok'Alim the Pounder; requires Test of Endurance (1150)."},
  {id=5147,level=29,min=25,name="WANTED: Arnak Grimtotem",zone="Thousand Needles",subzone="Darkcloud Pinnacle",questType="eliteArea",giver="Wanted Poster - Arnak Grimtotem",pickup="Freewind Post, Thousand Needles",gx=46.0,gy=50.9,pickupMapID=64,x=38.1,y=26.9,notes="Pick up at the wanted poster outside the Freewind Post inn. Arnak is near 38.1, 26.9; approach Darkcloud via the ramp near 31.2, 37.0. Rank unverified."},
 })
