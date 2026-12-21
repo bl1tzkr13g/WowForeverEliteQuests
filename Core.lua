@@ -54,7 +54,7 @@ function ns.SetPickupWaypoint(rec)
     if info.name==wanted then return info.mapID end
    end
   end
-  if wanted then mapID=findZone(12) or findZone(13) or mapID end
+  if wanted then mapID=findZone(1414) or findZone(1415) or findZone(12) or findZone(13) or mapID end
  end
  if type(x)~="number" or type(y)~="number" or not mapID then
   print("|cffffcc66Elite Quests:|r No verified quest pickup waypoint for "..(rec.name or "this quest"))
