@@ -50,7 +50,7 @@ def main():
     # The batch files augment missing fields at runtime; avoid counting them as absent.
     pickup_by_id=set()
     for path,src in loaded:
-        if re.fullmatch(r"PickupBatch\d+\.lua",path):
+        if re.fullmatch(r"PickupBatch\d+\.lua",path) or path=="SupplementalPickupBatch.lua":
             pickup_by_id.update(int(x) for x in re.findall(r"\[(\d+)\]\s*=\s*\{giver=",src))
     object_starter_ids=set()
     for path,src in loaded:
