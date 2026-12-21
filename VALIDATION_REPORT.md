@@ -1,3 +1,12 @@
+### Quest pickup waypoint enrichment — December 20
+
+- Added six `PickupBatch01.lua`–`PickupBatch06.lua` files, loaded after chain metadata and before `UI.lua`.
+- Matched **122 zone quest records** to a **single source NPC starter with a spawn in the quest's source zone**, using `prezus/ForeverGuide/Data/QuestDB.lua` and `NpcDB.lua`. Each supplies starter name, map zone, and approximate NPC spawn coordinates when existing data is missing.
+- **65 zone record rows did not satisfy this conservative match** (missing, ambiguous, or out-of-zone NPC starter). Existing manually curated giver/coordinates are retained. Gameobject starters and multi-zone quest pickups require further manual checking.
+- The six generated files are **source-backed ForeverGuide enrichment, not individual Wowhead verification**. Wowhead Forever was separately checked for Test of Strength (1151) and WANTED: Arnak Grimtotem (5147). Do not label all 122 records Wowhead-verified.
+- Quest-card clicks now pass the pickup zone to the map resolver, which searches Classic Kalimdor and Eastern Kingdoms zone map IDs; TomTom is used if available, with the Blizzard waypoint API as fallback.
+- These changes need an in-game test on the WoW Forever client. The static database CI does not verify waypoint APIs, NPC positions, or every individual starter.
+
 # Forever Elite Quests — Database Validation Report
 
 ## Status: structural repairs committed; targeted upstream checks completed; full source-level and in-game validation incomplete
