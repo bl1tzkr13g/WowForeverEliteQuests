@@ -64,7 +64,7 @@ wheel(zonesFrame,zonesContent)
 wheel(areasFrame,areasContent)
 wheel(questsFrame,questsContent)
 local footer=font(root,19,-532,11,{.75,.7,.58})
-footer:SetText("/elite to toggle  |  Select a quest to show pickup and objective coordinates")
+footer:SetText("/elite to toggle  |  Click a quest to waypoint its Get location; Shift-click for objective map")
 local zoneButtons,areaButtons,questButtons={},{},{}
 local selectedZone,selectedArea=nil,nil
 local function clearButtons(buttons)
