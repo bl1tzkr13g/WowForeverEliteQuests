@@ -71,5 +71,6 @@ PickupBatch05.lua
 PickupBatch06.lua
 SupplementalPickupBatch.lua
 ObjectStarterBatch.lua
+ItemStarterBatch.lua
 UI.lua
 Minimap.lua
