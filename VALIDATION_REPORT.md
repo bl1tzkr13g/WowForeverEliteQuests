@@ -54,6 +54,13 @@ This report distinguishes changes **actually made** from verification still requ
 - Resolved the **3** former `allowlist_without_zone_record` findings as legitimate chain-only metadata (695, 697, 646), rather than creating misleading outdoor combat records. The validator now separately reports `chain_only_allowlist_ids`.
 - A successful GitHub Actions run is required to confirm final issue counts following these changes.
 
+### Second candidate review pass
+
+- Following the 23 initial deferrals, **five further records** were deferred: `3382`, `88857`, `96811`, `92591`, and `92592`. Their descriptions establish escorts, defense, or bone-pile item use but not a verified elite NPC or elite-heavy outdoor objective.
+- **28 total records deferred** with source and rationale preserved in `DEFERRED_CANDIDATES.md`. Of the original 57 flagged records, **29 remain provisional** pending stronger NPC-rank, outdoor-spawn, or official-Elite evidence.
+- Previous successful CI run **50700296337** confirmed 34 unverified-area findings and one quest-title mismatch before these five deferrals.
+- Validator now prints exact name-mismatch details in the GitHub Actions log for targeted correction. Await a subsequent CI run for new totals.
+
 ### Data quality findings requiring additional evidence
 
 - **Official Elite status:** The allowlist originates from earlier Forever quest-index research; not all entries have independently retained primary-source evidence. The UI intentionally calls them **Elite-listed**, not source-certified.
