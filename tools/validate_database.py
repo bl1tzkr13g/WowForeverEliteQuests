@@ -50,26 +50,26 @@ def main():
     # The batch files augment missing fields at runtime; avoid counting them as absent.
     pickup_by_id=set()
     for path,src in loaded:
-        if re.fullmatch(r"PickupBatch\\d+\\.lua",path):
-            pickup_by_id.update(int(x) for x in re.findall(r"\\[(\\d+)\\]\\s*=\\s*\\{giver=",src))
+        if re.fullmatch(r"PickupBatch\d+\.lua",path):
+            pickup_by_id.update(int(x) for x in re.findall(r"\[(\d+)\]\s*=\s*\{giver=",src))
     for rec in records:
         raw=rec["raw"]
-        has_giver=bool(re.search(r'\\bgiver\\s*=\\s*"[^"]+"',raw)) or rec["id"] in pickup_by_id
-        has_pickup=bool(re.search(r'\\bgx\\s*=\\s*[\\d.]+',raw) and re.search(r'\\bgy\\s*=\\s*[\\d.]+',raw)) or rec["id"] in pickup_by_id
+        has_giver=bool(re.search(r'\bgiver\s*=\s*"[^"]+"',raw)) or rec["id"] in pickup_by_id
+        has_pickup=bool(re.search(r'\bgx\s*=\s*[\d.]+',raw) and re.search(r'\bgy\s*=\s*[\d.]+',raw)) or rec["id"] in pickup_by_id
         if not has_giver or not has_pickup:
             issue("review","pickup_metadata_incomplete",rec["file"],f"quest {rec['id']}: giver={has_giver}, coordinates={has_pickup}")
-        if not re.search(r'\\bx\\s*=\\s*[\\d.]+',raw) or not re.search(r'\\by\\s*=\\s*[\\d.]+',raw):
+        if not re.search(r'\bx\s*=\s*[\d.]+',raw) or not re.search(r'\by\s*=\s*[\d.]+',raw):
             issue("review","objective_coordinates_missing",rec["file"],f"quest {rec['id']}: objective waypoint not mapped")
         for field in ("gx","gy","x","y"):
-            match=re.search(r"\\b"+field+r"\\s*=\\s*([\\d.]+)",raw)
+            match=re.search(r"\b"+field+r"\s*=\s*([\d.]+)",raw)
             if match and not 0 <= float(match.group(1)) <= 100:
                 issue("error","invalid_coordinate",rec["file"],f"quest {rec['id']}: {field}={match.group(1)}")
     for path,src in loaded:
-        if not re.fullmatch(r"PickupBatch\\d+\\.lua",path):continue
+        if not re.fullmatch(r"PickupBatch\d+\.lua",path):continue
         for line in src.splitlines():
-            if not re.match(r"\\s*\\[\\d+\\]\\s*=\\s*\\{giver=",line):continue
+            if not re.match(r"\s*\[\d+\]\s*=\s*\{giver=",line):continue
             for field in ("gx","gy"):
-                match=re.search(r"\\b"+field+r"\\s*=\\s*([\\d.]+)",line)
+                match=re.search(r"\b"+field+r"\s*=\s*([\d.]+)",line)
                 if match and not 0 <= float(match.group(1)) <= 100:
                     issue("error","invalid_pickup_coordinate",path,f"{line[:70]}: {field}={match.group(1)}")
     keys=collections.defaultdict(list)
@@ -105,12 +105,11 @@ def main():
                     # Lua quest strings can contain escaped quotes (e.g. WANTED: \\"Hogger\\" ).
                     name_match=re.search(r'\bn="((?:\\.|[^"\\])*)"',q)
                     source_name=name_match.group(1).replace('\\"','"').replace('\\\\','\\') if name_match else None
-                    if re.search(r"(?:^|,)sobj=\\{",q):
-                        if re.search(r'\\bgiver\\s*=\\s*"[^"]+"',r["raw"]):
-                            issue("review","object_starter_needs_review",r["file"],f"{r['id']}: QuestDB sobj=; verify poster/object is the actual Get target")
+                    if re.search(r"(?:^|,)sobj=\{",q):
+                        issue("review","object_starter_needs_review",r["file"],f"{r['id']}: QuestDB sobj=; verify actual object starter and coordinates")
                     for field,sourcefield in (("level","lvl"),("min","req")):
-                        actual=re.search(r"\\b"+field+r"\\s*=\\s*(\\d+)",r["raw"])
-                        upstream=re.search(r"(?:^|,)"+sourcefield+r"=(\\d+)(?:,|$)",q)
+                        actual=re.search(r"\b"+field+r"\s*=\s*(\d+)",r["raw"])
+                        upstream=re.search(r"(?:^|,)"+sourcefield+r"=(\d+)(?:,|$)",q)
                         if actual and upstream and int(actual.group(1))!=int(upstream.group(1)):
                             issue("review","quest_"+field+"_mismatch",r["file"],f"{r['id']}: addon {field}={actual.group(1)} upstream {sourcefield}={upstream.group(1)}")
                     if r["name"] and source_name and r["name"].casefold()!=source_name.casefold():
