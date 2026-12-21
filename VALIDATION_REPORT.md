@@ -34,7 +34,7 @@ This report distinguishes changes **actually made** from verification still requ
 - **44 redundant provisional research rows physically removed:** 6 from `Candidates.lua`, 38 from `EliteIndexBatch.lua`. These repeated the same quest ID and zone in earlier-loaded research files. No distinct ID+zone research entries were intentionally deleted.
 - **Zone-specific records now load before research indexes:** moved `WowheadElite.lua`, `Candidates.lua`, and `EliteIndexBatch.lua` after all zone files in the TOC. A zone-specific record is now the preferred primary record for a duplicate ID+zone.
 - **Duplicate merge now preserves useful missing metadata:** `Data.lua` supplements a zone record with missing level, minimum level, giver, pickup, and faction details from a later index record; it does not overwrite objective zone, subzone, coordinates, or classification.
-- **178 zone records enriched with QuestDB level/minimum-level fields**, spanning 38 zone files. Values were read from `lvl` and `req` fields; no level values were guessed. Records already containing both values were left unchanged.
+- **178 zone records enriched with QuestDB level/minimum-level fields**, spanning 43 zone files. Values were read from `lvl` and `req` fields; no level values were guessed. Records already containing both values were left unchanged.
 - This cleanup is **not** certification of elite rank, coordinates, or official quest type. The earlier 57 duplicate warnings and 153 missing-level warnings were measured before these commits. Refer to a newer workflow run for the updated counts; remaining duplicate research overlaps must be reviewed, not silently erased.
 
 ### Data quality findings requiring additional evidence
