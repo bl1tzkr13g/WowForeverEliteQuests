@@ -52,9 +52,13 @@ def main():
     for path,src in loaded:
         if re.fullmatch(r"PickupBatch\d+\.lua",path):
             pickup_by_id.update(int(x) for x in re.findall(r"\[(\d+)\]\s*=\s*\{giver=",src))
+    object_starter_ids=set()
+    for path,src in loaded:
+        if path=="ObjectStarterBatch.lua":
+            object_starter_ids.update(int(x) for x in re.findall(r"\[(\d+)\]\s*=\s*\{giver=",src))
     for rec in records:
         raw=rec["raw"]
-        has_giver=bool(re.search(r'\bgiver\s*=\s*"[^"]+"',raw)) or rec["id"] in pickup_by_id
+        has_giver=bool(re.search(r'\bgiver\s*=\s*"[^"]+"',raw)) or rec["id"] in pickup_by_id or rec["id"] in object_starter_ids
         has_pickup=bool(re.search(r'\bgx\s*=\s*[\d.]+',raw) and re.search(r'\bgy\s*=\s*[\d.]+',raw)) or rec["id"] in pickup_by_id
         if not has_giver or not has_pickup:
             issue("review","pickup_metadata_incomplete",rec["file"],f"quest {rec['id']}: giver={has_giver}, coordinates={has_pickup}")
@@ -105,7 +109,7 @@ def main():
                     # Lua quest strings can contain escaped quotes (e.g. WANTED: \\"Hogger\\" ).
                     name_match=re.search(r'\bn="((?:\\.|[^"\\])*)"',q)
                     source_name=name_match.group(1).replace('\\"','"').replace('\\\\','\\') if name_match else None
-                    if re.search(r"(?:^|,)sobj=\{",q):
+                    if re.search(r"(?:^|,)sobj=\{",q) and r["id"] not in object_starter_ids:
                         issue("review","object_starter_needs_review",r["file"],f"{r['id']}: QuestDB sobj=; verify actual object starter and coordinates")
                     for field,sourcefield in (("level","lvl"),("min","req")):
                         actual=re.search(r"\b"+field+r"\s*=\s*(\d+)",r["raw"])
@@ -127,6 +131,8 @@ def main():
     args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="issues"},indent=2))
     for item in issues:
+        if item["code"]=="pickup_metadata_incomplete":
+            print("MISSING PICKUP "+item["file"]+": "+item["detail"])
         if item["code"] in ("quest_name_mismatch","quest_level_mismatch","quest_min_mismatch","object_starter_needs_review","allowlist_without_zone_or_chain"):
             print("REVIEW {}: {}: {}".format(item["code"],item["file"],item["detail"]))
     if any(i["severity"]=="error" for i in issues):sys.exit(1)
