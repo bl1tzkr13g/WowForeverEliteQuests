@@ -12,7 +12,7 @@ local p={
  [95935]={giver="Item-started: Head of Scaldaron (from Scaldaron)",pickupZone="Riverglades",gx=29.3,gy=70.6,sample=true,note="Waypoint is one recorded mob spawn, not a fixed quest giver; the item starts the quest."},
  [95936]={giver="Item-started: Head of Scaldaron (from Scaldaron)",pickupZone="Riverglades",gx=29.3,gy=70.6,sample=true,note="Waypoint is one recorded mob spawn, not a fixed quest giver; the item starts the quest."},
  [97821]={giver="Item-started: Mirage Mirror (from Malevolent Mirage)",pickupZone="Badlands",gx=4.8,gy=44.5,sample=true,note="Waypoint is one recorded mob spawn, not a fixed quest giver; the item starts the quest."},
- [1100]={giver="Item-started: Henrig Lonebrow's Journal",pickupZone="Thousand Needles",sample=false,note="Quest starts by using the journal item; source pickup coordinates not verified."},
+ [1100]={giver="Henrig Lonebrow's Journal (read item)",pickupZone="Thousand Needles",gx=30.7,gy=24.4,sample=false,note="Collect Henrig Lonebrow's Journal from the journal object at 30.7, 24.4; use the item to start the quest."},
 }
 for _,r in ipairs(ns.records or {}) do
  local v=r.id and p[r.id]
