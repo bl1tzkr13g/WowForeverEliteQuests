@@ -3,7 +3,6 @@ local _, ns = ...
 -- Normal quests are represented in prerequisite chains, not as standalone Elite entries.
 ns.AddRecords({
  {id=424,level=15,min=9,name="Arugal's Folly",zone="Silverpine Forest",subzone="Pyrewood Village",questType="eliteArea",notes="Kill Grimson the Pale; prerequisite Arugal's Folly (423), follow-up (99)."},
- {id=435,level=11,min=10,name="Escorting Erland",zone="Silverpine Forest",subzone="Ivar Patch — northern road",questType="eliteArea",notes="Escort Erland outdoors; enemy rank unverified."},
  {id=530,level=20,min=10,name="A Husband's Revenge",zone="Silverpine Forest",subzone="Pyrewood outskirts",questType="eliteArea",notes="Kill Valdred Moray; requires 441; target rank unverified."},
 
  {id=99,name="Arugal's Folly",level=15,min=9,zone="Silverpine Forest",subzone="Pyrewood Village",giver="Dalar Dawnweaver",pickup="The Sepulcher",gx=44.2,gy=39.8,faction="Horde",notes="Collect six Pyrewood Shackles. Prerequisites: Prove Your Worth and the preceding Arugal's Folly steps."},
