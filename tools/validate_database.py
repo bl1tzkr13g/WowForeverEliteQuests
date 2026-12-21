@@ -39,6 +39,8 @@ def main():
             if not mid: continue
             item=dict(id=int(mid.group(1)),zone=zone.group(1) if zone else None,name=name.group(1).replace('\\\"','"').replace('\\\\','\\') if name else None,file=path,line=line_no,raw=line)
             records.append(item)
+            if "\\\\\"" in line:
+                issue("error","invalid_lua_quote_escape",path,f"line {line_no}, quest {item['id']}: double-backslash quote breaks Lua string")
             if not zone or not name: issue("warning","missing_required_field",path,f"line {line_no}, quest {item['id']}")
             if "eliteArea" in line and re.search(r'unverified|not confirmed|rank unverified|no elite combat|reagent turn-in|noncombat',line,re.I):
                 issue("review","unverified_elite_area",path,f"line {line_no}, quest {item['id']}")
@@ -119,7 +121,7 @@ def main():
         issue("review","upstream_not_supplied","ForeverGuide","Run --source-dir to validate quest existence and names against a local QuestDB; NPC ranks require objective-level review")
     result={"scope":"static loaded addon records; not a full in-game quest/objective verification",
             "loaded_lua_files":len(loaded),"records_parsed":len(records),
-            "unique_quest_ids":len(ids),"allowlist_entries":len(allow),
+            "unique_quest_ids":len(ids),"curated_zone_records":sum(r["file"].startswith("Zones/") for r in records),"provisional_seed_records":sum(not r["file"].startswith("Zones/") for r in records),"allowlist_entries":len(allow),
             "allowlist_unique":len(set(allow)),"chain_only_allowlist_ids":chain_only_allowlist,"chain_ids_detected":len(chainids),
             "issues_by_code":dict(collections.Counter(i["code"] for i in issues)),
             "issues":issues}
