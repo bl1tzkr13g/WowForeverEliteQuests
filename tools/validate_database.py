@@ -91,6 +91,9 @@ def main():
             "issues":issues}
     args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="issues"},indent=2))
+    for item in issues:
+        if item["code"] in ("quest_name_mismatch","allowlist_without_zone_or_chain"):
+            print("REVIEW {}: {}: {}".format(item["code"],item["file"],item["detail"]))
     if any(i["severity"]=="error" for i in issues):sys.exit(1)
 
 if __name__=="__main__":main()
