@@ -62,6 +62,7 @@ Zones/BatchNextTenBChains.lua
 Zones/BatchNextTenCChains.lua
 Zones/BatchNextTwentyChains.lua
 Zones/FinalOutdoorChains.lua
+QuestNames.lua
 PickupBatch01.lua
 PickupBatch02.lua
 PickupBatch03.lua
