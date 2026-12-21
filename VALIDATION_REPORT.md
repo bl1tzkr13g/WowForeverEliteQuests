@@ -1,3 +1,20 @@
+## Full quest-record consistency pass — December 21
+
+The static validator now examines **every loaded zone and provisional quest record**, rather than only duplicate IDs and elite classification. It cross-checks source quest names, quest level and minimum level, checks for malformed Lua quote escapes, identifies object-started quests (wanted signs/posters), validates coordinate ranges, and inventories missing **Get** and **Objective** metadata after all six pickup batches.
+
+**Confirmed fixes:**
+- Quest **92706 WANTED: Bruuz** starts from the **WANTED sign outside Ratchet bank**, not an NPC. Wowhead Forever confirms the starter is the WANTED gameobject (object 3972); the bank placement is described in the object's comments. The addon pickup description now identifies that object.
+- Quest **176 WANTED: "Hogger"** contained double-escaped quotes that could break the Lua record. Corrected the actual Lua string to a single escaped quote on each side.
+- The validator now checks for this invalid double-escaped quote pattern and reports object-starter quests for further research.
+
+**Important unresolved findings:**
+- The earlier validation run **50708163831** reported **239 missing pickup metadata** and **239 missing objective coordinates** across **all parsed records**, including provisional seeds. That run used an incorrectly escaped audit regex and **these two counts are not reliable**. The regex has since been corrected; do not quote those totals as current coverage.
+- Quest **5147** uses the current Wowhead Forever display title **WANTED: Arnak Grimtotem**, whereas the upstream ForeverGuide QuestDB still has **Wanted - Arnak Grimtotem**. This is a **source title discrepancy**, not evidence that the addon title is wrong.
+- Numerous quests still lack verified physical objective coordinates. The source QuestDB often supplies quest ID and starter NPC but not the physical objective waypoint. Do not invent coordinates or label approximate NPC spawns as Wowhead-verified.
+- All newly identified object starters and mismatched level requirements should be reviewed from the next CI validation artifact. A passing CI run only confirms that the validator executed, not that the data is complete.
+
+**Validation:** `python3 tools/validate_database.py --source-dir /path/to/ForeverGuide/Data`; inspect `VALIDATION_RESULTS.json` for per-quest issues.
+
 ### Quest pickup waypoint enrichment — December 20
 
 - Added six `PickupBatch01.lua`–`PickupBatch06.lua` files, loaded after chain metadata and before `UI.lua`.
