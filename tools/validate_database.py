@@ -53,7 +53,6 @@ def main():
     for id,n in collections.Counter(allow).items():
         if n>1:issue("warning","duplicate_allowlist_id","EliteOnly.lua",f"{id} appears {n} times")
     ids={r["id"] for r in records}
-    for id in set(allow)-ids:issue("review","allowlist_without_zone_record","EliteOnly.lua",f"quest {id} has no parsed objective record")
     chains=(root/"Chains.lua").read_text(encoding="utf-8")
     chainids={int(i) for i in re.findall(r'\[(\d+)\]\s*=\s*\{\s*id\s*=',chains)}
     # Other chain files use both ns.chainSteps[id] and list-driven local steps.
@@ -61,6 +60,11 @@ def main():
         if "Chains.lua" in path and path!="Chains.lua":
             chainids.update(int(i) for i in re.findall(r'\{\s*(\d+)\s*,',src))
             chainids.update(int(i) for i in re.findall(r'\[(\d+)\]\s*=\s*\{\s*id\s*=',src))
+    # Allowlisted prerequisite/turn-in steps may intentionally be chain-only.
+    # Still flag any allowlisted ID that is absent from both outdoor records and chains.
+    chain_only_allowlist=sorted((set(allow)-ids)&chainids)
+    for id in sorted(set(allow)-ids-chainids):
+        issue("review","allowlist_without_zone_or_chain","EliteOnly.lua",f"quest {id} has neither outdoor record nor chain metadata")
     if args.source_dir:
         qpath=args.source_dir/"QuestDB.lua"
         npath=args.source_dir/"NpcDB.lua"
@@ -82,7 +86,7 @@ def main():
     result={"scope":"static loaded addon records; not a full in-game quest/objective verification",
             "loaded_lua_files":len(loaded),"records_parsed":len(records),
             "unique_quest_ids":len(ids),"allowlist_entries":len(allow),
-            "allowlist_unique":len(set(allow)),"chain_ids_detected":len(chainids),
+            "allowlist_unique":len(set(allow)),"chain_only_allowlist_ids":chain_only_allowlist,"chain_ids_detected":len(chainids),
             "issues_by_code":dict(collections.Counter(i["code"] for i in issues)),
             "issues":issues}
     args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
