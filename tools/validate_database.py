@@ -37,13 +37,39 @@ def main():
             zone=re.search(r'\bzone\s*=\s*"([^"]+)"',line)
             name=re.search(r'\bname\s*=\s*"((?:\\.|[^"\\])*)"',line)
             if not mid: continue
-            item=dict(id=int(mid.group(1)),zone=zone.group(1) if zone else None,name=name.group(1).replace('\\\"','"').replace('\\\\','\\') if name else None,file=path,line=line_no)
+            item=dict(id=int(mid.group(1)),zone=zone.group(1) if zone else None,name=name.group(1).replace('\\\"','"').replace('\\\\','\\') if name else None,file=path,line=line_no,raw=line)
             records.append(item)
             if not zone or not name: issue("warning","missing_required_field",path,f"line {line_no}, quest {item['id']}")
             if "eliteArea" in line and re.search(r'unverified|not confirmed|rank unverified|no elite combat|reagent turn-in|noncombat',line,re.I):
                 issue("review","unverified_elite_area",path,f"line {line_no}, quest {item['id']}")
             if not re.search(r'\b(level|min)\s*=',line):
                 issue("review","missing_level_metadata",path,f"line {line_no}, quest {item['id']}")
+    # Review pickup/objective coverage after source-backed pickup batches are loaded.
+    # The batch files augment missing fields at runtime; avoid counting them as absent.
+    pickup_by_id=set()
+    for path,src in loaded:
+        if re.fullmatch(r"PickupBatch\\d+\\.lua",path):
+            pickup_by_id.update(int(x) for x in re.findall(r"\\[(\\d+)\\]\\s*=\\s*\\{giver=",src))
+    for rec in records:
+        raw=rec["raw"]
+        has_giver=bool(re.search(r'\\bgiver\\s*=\\s*"[^"]+"',raw)) or rec["id"] in pickup_by_id
+        has_pickup=bool(re.search(r'\\bgx\\s*=\\s*[\\d.]+',raw) and re.search(r'\\bgy\\s*=\\s*[\\d.]+',raw)) or rec["id"] in pickup_by_id
+        if not has_giver or not has_pickup:
+            issue("review","pickup_metadata_incomplete",rec["file"],f"quest {rec['id']}: giver={has_giver}, coordinates={has_pickup}")
+        if not re.search(r'\\bx\\s*=\\s*[\\d.]+',raw) or not re.search(r'\\by\\s*=\\s*[\\d.]+',raw):
+            issue("review","objective_coordinates_missing",rec["file"],f"quest {rec['id']}: objective waypoint not mapped")
+        for field in ("gx","gy","x","y"):
+            match=re.search(r"\\b"+field+r"\\s*=\\s*([\\d.]+)",raw)
+            if match and not 0 <= float(match.group(1)) <= 100:
+                issue("error","invalid_coordinate",rec["file"],f"quest {rec['id']}: {field}={match.group(1)}")
+    for path,src in loaded:
+        if not re.fullmatch(r"PickupBatch\\d+\\.lua",path):continue
+        for line in src.splitlines():
+            if not re.match(r"\\s*\\[\\d+\\]\\s*=\\s*\\{giver=",line):continue
+            for field in ("gx","gy"):
+                match=re.search(r"\\b"+field+r"\\s*=\\s*([\\d.]+)",line)
+                if match and not 0 <= float(match.group(1)) <= 100:
+                    issue("error","invalid_pickup_coordinate",path,f"{line[:70]}: {field}={match.group(1)}")
     keys=collections.defaultdict(list)
     for r in records:keys[(r["id"],r["zone"])].append(r)
     for (id,zone),rows in keys.items():
@@ -77,6 +103,11 @@ def main():
                     # Lua quest strings can contain escaped quotes (e.g. WANTED: \\"Hogger\\" ).
                     name_match=re.search(r'\bn="((?:\\.|[^"\\])*)"',q)
                     source_name=name_match.group(1).replace('\\"','"').replace('\\\\','\\') if name_match else None
+                    for field,sourcefield in (("level","lvl"),("min","req")):
+                        actual=re.search(r"\\b"+field+r"\\s*=\\s*(\\d+)",r["raw"])
+                        upstream=re.search(r"(?:^|,)"+sourcefield+r"=(\\d+)(?:,|$)",q)
+                        if actual and upstream and int(actual.group(1))!=int(upstream.group(1)):
+                            issue("review","quest_"+field+"_mismatch",r["file"],f"{r['id']}: addon {field}={actual.group(1)} upstream {sourcefield}={upstream.group(1)}")
                     if r["name"] and source_name and r["name"].casefold()!=source_name.casefold():
                         issue("review","quest_name_mismatch",r["file"],f"{r['id']}: {r['name']} != {source_name}")
         else:issue("error","missing_upstream_file",str(qpath),"QuestDB.lua not found")
@@ -92,7 +123,7 @@ def main():
     args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="issues"},indent=2))
     for item in issues:
-        if item["code"] in ("quest_name_mismatch","allowlist_without_zone_or_chain"):
+        if item["code"] in ("quest_name_mismatch","quest_level_mismatch","quest_min_mismatch","allowlist_without_zone_or_chain"):
             print("REVIEW {}: {}: {}".format(item["code"],item["file"],item["detail"]))
     if any(i["severity"]=="error" for i in issues):sys.exit(1)
 
