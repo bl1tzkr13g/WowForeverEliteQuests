@@ -1,5 +1,5 @@
 local _, ns = ...
--- Arathi Highlands (19) and Hillsbrad Foothills (7) WoW Forever Elite-listed quests.
+-- Arathi Highlands objective records; Hillsbrad pickups and objectives are handled in the respective zone files.
 -- Objective groupings are curated; coordinates are shown only when matched to NPC spawn.
 ns.AddRecords({
  {id=639,name="Sigil of Strom",level=37,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
@@ -18,8 +18,6 @@ ns.AddRecords({
  {id=644,name="Sigil of Trollbane",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
  {id=645,name="Trol'kalar",level=42,min=32,zone="Arathi Highlands",subzone="Stromgarde Keep",giver="Zengu",pickup="Arathi Highlands",gx=73.8,gy=34,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
  {id=656,name="Summoning the Princess",level=50,min=30,zone="Arathi Highlands",subzone="Shards of Myzrael",giver="Theldurin the Lost",pickup="Pickup location needs confirmation",gx=51.4,gy=76.9,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
- {id=517,name="Elixir of Agony",level=30,min=24,zone="Hillsbrad Foothills",subzone="Tarren Mill / Hillsbrad Fields",giver="Apothecary Lydon",pickup="Hillsbrad Foothills",gx=61.4,gy=19.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
- {id=540,name="Preserving Knowledge",level=38,min=20,zone="Hillsbrad Foothills",subzone="Alterac Ruins / Hillsbrad route",giver="Loremaster Dibbs",pickup="Hillsbrad Foothills",gx=50.6,gy=57.1,source="Wowhead Forever Elite / ForeverGuide QuestDB"},
 
  -- Additional physically located outdoor objectives in Arathi, not just quest-log zone labels.
  {id=681,name="Northfold Manor",level=31,min=30,zone="Arathi Highlands",subzone="Northfold Manor",

@@ -59,7 +59,7 @@ Source: user-provided ordered list, deduplicated. **125 unique entries**.
 | 43 | Gilneas | None — unverified outdoor quest data | No qualifying physical outdoor elite quest established in inspected QuestDB/NpcDB; distinct from Battle for Gilneas battleground. |
 | 44 | Gnomeregan | Skipped | dungeon |
 | 45 | Half-Pint Tavern | Skipped | interior |
-| 46 | Hillsbrad Foothills | First pass committed — needs validation | 5 records: 1 elite-NPC Dun Garok objective, 4 candidate elite-area objectives; 2 linked prerequisite groups; Alterac objectives excluded. |
+| 46 | Hillsbrad Foothills | Rechecked — objective zone validated in source data | 5 confirmed Elite IDs: three Horde Dun Garok quests, two both-faction Purgation Isle quests. Four Hillsbrad-category Elite quests are assigned to Alterac Mountains. Dangerous! deferred (normal-rank targets). No in-game verification. |
 | 47 | Hyjal Crater | Deferred — distinct subzone not established | Forever custom Hyjal quest records use Mount Hyjal map zone 616; no evidence ties a qualifying quest specifically to Hyjal Crater. Review under Mount Hyjal. |
 | 48 | Hyjal Summit | Skipped | raid |
 | 49 | Ironforge | Skipped | city |

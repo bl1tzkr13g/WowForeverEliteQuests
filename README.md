@@ -45,3 +45,7 @@ Sources: [WoW Forever Wowhead Elite quests](https://www.wowhead.com/forever/ques
 The [complete source reconciliation](ELITE_COVERAGE_AUDIT.md) compares all 351 unique Wowhead Forever Type: Elite IDs against actual TOC-loaded data. 123 missing outdoor IDs were added, 18 existing hidden IDs restored, and 270 of the listed IDs now pass the catalog visibility predicate before player-specific filters. All remaining IDs have a documented disposition in [the audit ledger](wowhead_elite_audit.json). This audit supersedes the earlier partial-index coverage counts above. Positions and availability remain provisional where indicated; no in-game tests have been completed.
 
 Run `python3 tools/validate_database.py --lua lua5.4` for data-only runtime coverage checks.
+
+## Hillsbrad follow-up (v0.1.4)
+
+The live Hillsbrad category's seven Elite IDs are all included. Five confirmed Elite quest IDs have physical objectives in Hillsbrad (three Horde Dun Garok quests and two level-60 cross-zone Purgation Isle quests). Four Hillsbrad-category IDs have objectives in Alterac Mountains. See [Hillsbrad recheck](HILLSBRAD_AUDIT.md). No in-game verification.

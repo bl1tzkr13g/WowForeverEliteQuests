@@ -59,3 +59,8 @@ The validator now reports these as `chain_only_allowlist_ids` rather than treati
 ## Reinstatement criteria
 
 Re-add a deferred record only after confirming a relevant elite NPC rank and outdoor spawn, an officially Elite quest classification from a trustworthy source, or clear evidence of a genuinely elite-heavy outdoor objective area. Retain the original quest ID, faction, prerequisites, and physical objective zone.
+
+## Hillsbrad follow-up (December 23)
+
+- **567 — Dangerous!**: not Elite-listed; all four objectives (NPC IDs 2448, 2449, 2450, 2451) are rank 0 in ForeverGuide and are in Hillsbrad town/farms and Azurelode Mine, not Dun Garok. No qualifying elite-area evidence found. Removed the active row; preserved starter and chain metadata. Re-add only on contrary evidence.
+- **98071 — Brewer's Trade**: Alliance delivery/collection in friendly Dun Garok, not Elite-listed. Elite dwarves are Alliance-friendly in the reference; no required hostile elite target. Not added.

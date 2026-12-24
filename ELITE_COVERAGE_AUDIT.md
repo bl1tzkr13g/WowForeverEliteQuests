@@ -276,3 +276,7 @@ Each row links to the exact **Forever** quest; the JSON audit includes more deta
 - [97386](https://www.wowhead.com/forever/quest=97386) The Offense of Grom'gol: Restored visibility
 - [97405](https://www.wowhead.com/forever/quest=97405) Noise Complaints: Restored visibility
 - [99052](https://www.wowhead.com/forever/quest=99052) Threat from Below: Restored visibility
+
+## Hillsbrad follow-up (v0.1.4)
+
+See [HILLSBRAD_AUDIT.md](HILLSBRAD_AUDIT.md). The 351-ID listing and 270 listed visible IDs are unchanged. Physical zones, faction and pickup maps were corrected for Hillsbrad-category quests; two cross-category Purgation Isle quests now have subzone/coordinate hints. One extra visible non-listed candidate (567) was deferred after verifying its normal-rank targets, so the original 87 extra visible IDs is a historical pre-follow-up count.

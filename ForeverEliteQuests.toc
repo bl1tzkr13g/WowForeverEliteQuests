@@ -2,7 +2,7 @@
 ## Title: Forever Elite Quests
 ## Notes: Outdoor elite quest browser sorted by objective zone and subzone.
 ## Author: Community
-## Version: 0.1.3
+## Version: 0.1.4
 ## SavedVariables: ForeverEliteQuestsDB
 Data.lua
 Core.lua
