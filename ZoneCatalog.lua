@@ -38,4 +38,7 @@ ns.zoneCatalog = {
  "Western Plaguelands",
  "Westfall",
  "Winterspring",
+ "Riverglades",
+ "Shen'dralas",
+ "Zephras Isle",
 }

@@ -15,9 +15,11 @@ jobs:
         with:
           repository: prezus/ForeverGuide
           path: upstream/ForeverGuide
+      - name: Install Lua for data-only runtime validation
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
       - name: Run database validation
         run: |
-          python3 tools/validate_database.py --source-dir upstream/ForeverGuide/Data --output VALIDATION_RESULTS.json
+          python3 tools/validate_database.py --source-dir upstream/ForeverGuide/Data --lua lua5.4 --output VALIDATION_RESULTS.json
       - name: Upload validation findings
         if: always()
         uses: actions/upload-artifact@v4

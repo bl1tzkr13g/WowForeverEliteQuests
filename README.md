@@ -39,3 +39,9 @@ No in-game client test has been completed.
 - No in-game verification has been performed.
 
 Sources: [WoW Forever Wowhead Elite quests](https://www.wowhead.com/forever/quests/type:1) and [ForeverGuide quest data](https://github.com/prezus/ForeverGuide).
+
+## Full Elite ID audit (v0.1.3, December 23, 2026)
+
+The [complete source reconciliation](ELITE_COVERAGE_AUDIT.md) compares all 351 unique Wowhead Forever Type: Elite IDs against actual TOC-loaded data. 123 missing outdoor IDs were added, 18 existing hidden IDs restored, and 270 of the listed IDs now pass the catalog visibility predicate before player-specific filters. All remaining IDs have a documented disposition in [the audit ledger](wowhead_elite_audit.json). This audit supersedes the earlier partial-index coverage counts above. Positions and availability remain provisional where indicated; no in-game tests have been completed.
+
+Run `python3 tools/validate_database.py --lua lua5.4` for data-only runtime coverage checks.

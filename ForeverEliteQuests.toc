@@ -2,7 +2,7 @@
 ## Title: Forever Elite Quests
 ## Notes: Outdoor elite quest browser sorted by objective zone and subzone.
 ## Author: Community
-## Version: 0.1.2
+## Version: 0.1.3
 ## SavedVariables: ForeverEliteQuestsDB
 Data.lua
 Core.lua
@@ -51,6 +51,7 @@ Zones/Durotar.lua
 WowheadElite.lua
 Candidates.lua
 EliteIndexBatch.lua
+CoverageBatch.lua
 EliteOnly.lua
 Chains.lua
 Zones/SilverpineChains.lua
@@ -62,6 +63,7 @@ Zones/BatchNextTenBChains.lua
 Zones/BatchNextTenCChains.lua
 Zones/BatchNextTwentyChains.lua
 Zones/FinalOutdoorChains.lua
+CoverageChains.lua
 QuestNames.lua
 PickupBatch01.lua
 PickupBatch02.lua

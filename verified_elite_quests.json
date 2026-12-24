@@ -1,5 +1,5 @@
 {
-  "description": "Externally verified elite quest IDs. Each must have a loaded quest record. This is a growing coverage ledger, not a complete Wowhead Forever elite catalog.",
+  "description": "Individual in-game / external elite confirmations. Every entry requires a loaded record and strict allowlist membership; full listing audit in wowhead_elite_audit.json.",
   "quests": [
     {
       "id": 5151,
@@ -8,6 +8,20 @@
       "source": "https://www.wowhead.com/forever/quest=5151/hypercapacitor-gizmo",
       "type": "Elite",
       "verified": "2026-12-20"
+    },
+    {
+      "id": 5088,
+      "name": "Arikara",
+      "zone": "Thousand Needles",
+      "source": "https://www.wowhead.com/forever/quest=5088",
+      "type": "Elite",
+      "verified": "2026-12-23",
+      "pickup": "Magatha Grimtotem — Thunder Bluff",
+      "prerequisites": [
+        4821,
+        4865,
+        5062
+      ]
     }
   ]
 }

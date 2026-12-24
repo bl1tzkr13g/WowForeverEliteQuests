@@ -101,12 +101,21 @@ local function match(r,s)
  end
  return false
 end
+local function matchesClass(r)
+ local _, playerClass=UnitClass("player")
+ if r.class and r.class~=playerClass then return false end
+ if r.classes then
+  for _,class in ipairs(r.classes) do if class==playerClass then return true end end
+  return false
+ end
+ return true
+end
 local function makeIndex()
  local data={}
  for _,zone in ipairs(ns.zoneCatalog or {}) do data[zone]={} end
  local s=(search:GetText() or ""):lower():gsub("^%s+",""):gsub("%s+$","")
  for _,r in ipairs(ns.records) do
-  if ((r.questType=="eliteArea" or r.questType=="eliteNPC") or (ns.IsConfirmedElite and ns.IsConfirmedElite(r))) and (not r.faction or r.faction==UnitFactionGroup("player")) and (not r.class or r.class==select(2,UnitClass("player"))) and match(r,s) then
+  if ns.IsCatalogElite(r) and (not r.faction or r.faction==UnitFactionGroup("player")) and matchesClass(r) and match(r,s) then
    data[r.zone]=data[r.zone] or {}
    data[r.zone][r.subzone]=data[r.zone][r.subzone] or {}
    table.insert(data[r.zone][r.subzone],r)
@@ -176,6 +185,7 @@ refresh=function()
    local msg=string.format("|cffffcb59%s|r  |cffaaaaaa[%s / level %s / min %s]|r\n|cff9bdbbc%s|r\nGet: %s\nObjective: %s (%s)",r.name,category,levelText,minText,status,pickup,r.subzone,pos(r.x,r.y))
    if r.pickupAlternates then msg=msg.."\nAlternate Get: "..r.pickupAlternates end
    local chain=ns.ChainFor and ns.ChainFor(r.id) or {}
+   local alternativeLines=0
    if #chain>1 then
     msg=msg.."\n|cffffd477Required chain ("..(#chain-1).." prerequisites):|r"
     for i,step in ipairs(chain) do
@@ -186,6 +196,12 @@ refresh=function()
       questName="Quest "..tostring(step.id).." (name unverified)"
      end
      msg=msg.."\n"..i..". "..questName.." (#"..tostring(step.id)..")"..tag.." — "..state
+     if step.preAny and #step.preAny>0 then
+      local alternatives={}
+      for _,pid in ipairs(step.preAny) do alternatives[#alternatives+1]="#"..pid end
+      msg=msg.."\n    One of: "..table.concat(alternatives,", ")
+      alternativeLines=alternativeLines+1
+     end
     end
    elseif r.prereq then
     msg=msg.."\nPrerequisites not fully verified: "..r.prereq
@@ -199,7 +215,7 @@ refresh=function()
      msg=msg.."\n"..nextName.." (#"..nextID..") [follow-up] — "..(nextStep and ns.Status(nextStep) or "Not tracked")
     end
    end
-   local height=math.max(116,105+(#chain>1 and (#chain+1)*17 or 0)+(followups and (#followups+1)*17 or 0))
+   local height=math.max(116,105+(#chain>1 and (#chain+1+alternativeLines)*17 or 0)+(followups and (#followups+1)*17 or 0))
    b:SetHeight(height)
    b.label:SetText(msg)
    b:RegisterForClicks("LeftButtonUp","RightButtonUp")

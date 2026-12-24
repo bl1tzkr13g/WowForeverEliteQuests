@@ -2,11 +2,9 @@ local addonName, ns = ...
 -- User-provided seed entries, not a complete or independently verified database.
 -- Quest IDs intentionally omitted until verified against Forever.
 ns.records = {
- {zone="Thousand Needles",subzone="Darkcloud Pinnacle & Screeching Canyon",x=30,y=26,name="Hypercapacitor Gizmo",level=30,min=25,elite=true,giver="Wizlo Bearingshiner",pickup="Whitereach Post",gx=21.5,gy=32.5},
  {zone="Thousand Needles",subzone="Darkcloud Pinnacle & Screeching Canyon",x=30,y=26,name="Wanted - Arnak Grimtotem",level=29,min=25,elite=true,giver="Wanted Poster",pickup="Freewind Post",gx=45.4,gy=50.7},
  {zone="Thousand Needles",subzone="Highperch / Southern Harpy Cave",x=26,y=50,name="Test of Endurance",level=30,min=25,elite=true,giver="Dorn Plainstalker",pickup="Thousand Needles",gx=54,gy=41.5,prereq="Test of Faith"},
  {zone="Thousand Needles",subzone="The Weathered Nook / West of Whitereach Post",x=26,y=30,name="Steelsnap",level=30,min=25,elite=true,giver="Magatha Grimtotem",pickup="Freewind Post",gx=45.1,gy=50.8},
- {zone="Thousand Needles",subzone="The Weathered Nook / West of Whitereach Post",x=26,y=30,name="Arikara",level=28,min=25,elite=true,giver="Motega Firemane",pickup="Whitereach Post",gx=21.6,gy=32.8,prereq="Alien Egg"},
  {zone="Alterac Mountains",subzone="Ruins of Alterac",x=40,y=50,name="The Crown of Will (Parts 1-5)",level=34,min=34,elite=true,giver="Melisara",pickup="Tarren Mill",gx=62.6,gy=20.6,notes="Quest chain; individual parts require distinct IDs and level checks."},
  {zone="Alterac Mountains",subzone="Ruins of Alterac",x=40,y=50,name="Infiltration",level=35,min=30,elite=true,giver="Gol'dir",pickup="Strahnbrad",gx=60,gy=43.8},
  {zone="Alterac Mountains",subzone="Strahnbrad",x=59,y=44,name="Strahnbrad Mystery (Forever)",level=36,min=25,elite=true,giver="Unverified",pickup="Tarren Mill / Alterac border",gx=62.4,gy=20.4},

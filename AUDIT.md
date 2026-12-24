@@ -24,3 +24,7 @@ A zone is complete only when every Forever quest flagged Elite with an outdoor o
 References:
 - https://www.wowhead.com/forever/quests/type:1
 - https://github.com/prezus/ForeverGuide
+
+## Subsequent complete ID reconciliation (2026-12-23)
+
+See [ELITE_COVERAGE_AUDIT.md](ELITE_COVERAGE_AUDIT.md) and [wowhead_elite_audit.json](wowhead_elite_audit.json) for all 351 IDs and their individual dispositions. The December 18 audit above describes the prior partial implementation; the ID coverage gap is now explicitly tracked and checked in CI. In-game and coordinate certification remains outstanding.

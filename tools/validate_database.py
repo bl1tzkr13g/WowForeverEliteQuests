@@ -4,16 +4,40 @@ Run from repo root: python3 tools/validate_database.py
 Optional: --source-dir /path/to/ForeverGuide/Data
 Never interprets QuestDB flags=8 as proof of Elite status.
 """
-import argparse, collections, json, pathlib, re, sys
+import argparse, collections, json, pathlib, re, subprocess, sys
 
 def quest_source(path):
     text=path.read_text(encoding="utf-8")
     return {int(m.group(1)):m.group(2) for m in re.finditer(r'^\[(\d+)\]=\[\[(.*)\]\],?$',text,re.M)}
 
+def record_chunks(src):
+    """Read balanced Lua record constructors, including multiline fields."""
+    for m in re.finditer(r"(?m)^\s*\{\s*id\s*=\s*\d+\b", src):
+        start=src.index("{",m.start(),m.end())
+        depth=0
+        quote=None
+        escaped=False
+        for i in range(start,len(src)):
+            ch=src[i]
+            if quote:
+                if escaped: escaped=False
+                elif ch=="\\": escaped=True
+                elif ch==quote: quote=None
+                continue
+            if ch in ('"', "'"): quote=ch
+            elif ch=="{": depth+=1
+            elif ch=="}":
+                depth-=1
+                if depth==0:
+                    yield src.count("\n",0,start)+1,src[start:i+1]
+                    break
+        else: raise ValueError("unclosed Lua record constructor")
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--source-dir",type=pathlib.Path)
     ap.add_argument("--output",type=pathlib.Path,default=pathlib.Path("VALIDATION_RESULTS.json"))
+    ap.add_argument("--lua", help="Optional Lua interpreter for actual TOC data loading and visibility checks (e.g. lua5.4 or texlua)")
     args=ap.parse_args()
     root=pathlib.Path(__file__).resolve().parents[1]
     toc=(root/"ForeverEliteQuests.toc").read_text(encoding="utf-8")
@@ -29,10 +53,9 @@ def main():
         else: loaded.append((path,p.read_text(encoding="utf-8")))
     records=[]
     for path,src in loaded:
-        if not (path.startswith("Zones/") and not path.endswith("Chains.lua")) and path not in ("Candidates.lua","EliteIndexBatch.lua","WowheadElite.lua"):
+        if not (path.startswith("Zones/") and not path.endswith("Chains.lua")) and path not in ("Candidates.lua","EliteIndexBatch.lua","WowheadElite.lua","CoverageBatch.lua","Data.lua"):
             continue
-        for line_no,line in enumerate(src.splitlines(),1):
-            if not re.search(r'\{\s*id\s*=\s*\d+',line): continue
+        for line_no,line in record_chunks(src):
             mid=re.search(r'\bid\s*=\s*(\d+)',line)
             zone=re.search(r'\bzone\s*=\s*"([^"]+)"',line)
             name=re.search(r'\bname\s*=\s*"((?:\\.|[^"\\])*)"',line)
@@ -105,6 +128,9 @@ def main():
             if qid not in ids:
                 issue("error","verified_elite_missing","verified_elite_quests.json",
                       f"externally confirmed elite quest {qid} ({entry.get('name','')}) has no loaded record")
+            if qid not in set(allow):
+                issue("error","verified_elite_missing_allowlist","EliteOnly.lua",
+                      f"externally confirmed elite quest {qid} lacks strict allowlist membership")
             if not entry.get("source"):
                 issue("warning","verified_elite_missing_source","verified_elite_quests.json",
                       f"quest {qid} has no independent evidence URL")
@@ -115,11 +141,59 @@ def main():
         if "Chains.lua" in path and path!="Chains.lua":
             chainids.update(int(i) for i in re.findall(r'\{\s*(\d+)\s*,',src))
             chainids.update(int(i) for i in re.findall(r'\[(\d+)\]\s*=\s*\{\s*id\s*=',src))
+            chainids.update(int(i) for i in re.findall(r'\{\s*id\s*=\s*(\d+)',src))
     # Allowlisted prerequisite/turn-in steps may intentionally be chain-only.
     # Still flag any allowlisted ID that is absent from both outdoor records and chains.
     chain_only_allowlist=sorted((set(allow)-ids)&chainids)
     for id in sorted(set(allow)-ids-chainids):
         issue("review","allowlist_without_zone_or_chain","EliteOnly.lua",f"quest {id} has neither outdoor record nor chain metadata")
+    # Independent full Wowhead listing snapshot: every exact ID must be accounted for.
+    coverage_path=root/"wowhead_elite_audit.json"
+    coverage={}
+    actual_visible=set()
+    if not coverage_path.is_file():
+        issue("error","missing_full_elite_audit",str(coverage_path),"Full source snapshot missing")
+    else:
+        audit=json.loads(coverage_path.read_text(encoding="utf-8"))
+        entries=audit.get("quests",[])
+        counts=collections.Counter(row["id"] for row in entries)
+        if len(entries)!=audit.get("listed_count") or len(counts)!=len(entries):
+            issue("error","invalid_full_elite_audit",str(coverage_path),"Source count mismatch or duplicate quest IDs")
+        eligible={"already_visible","restored_visibility","added_outdoor"}
+        valid=eligible|{"chain_or_turnin_only","outside_outdoor_scope","availability_review","event_or_repeatable_review","above_quest_level_scope"}
+        for row in entries:
+            qid=row["id"]
+            disposition=row.get("disposition")
+            if disposition not in valid or not row.get("reason") or not row.get("source"):
+                issue("error","undisposed_elite_id",str(coverage_path),f"Quest {qid} lacks a valid disposition, reason or source")
+                continue
+            if disposition in eligible:
+                if qid not in ids:
+                    issue("error","listing_record_missing",str(coverage_path),f"Quest {qid} must have a loaded outdoor record")
+                if qid not in allow:
+                    issue("error","listing_allowlist_missing","EliteOnly.lua",f"Quest {qid} must be allowlisted")
+            elif disposition=="chain_or_turnin_only" and qid not in chainids:
+                issue("error","listing_chain_missing",str(coverage_path),f"Quest {qid} must be tracked as chain metadata")
+        expected={row["id"] for row in entries if row.get("disposition") in eligible}
+        coverage={"source_count":len(entries),"expected_visible":len(expected),
+                  "dispositions":dict(collections.Counter(row.get("disposition") for row in entries))}
+        if args.lua:
+            proc=subprocess.run([args.lua,"tools/validate_elite_runtime.lua"],cwd=root,text=True,capture_output=True)
+            if proc.returncode:
+                issue("error","lua_runtime_failure","tools/validate_elite_runtime.lua",proc.stderr or proc.stdout)
+            else:
+                actual_visible={int(line.split("|")[1]) for line in proc.stdout.splitlines() if line.startswith("VISIBLE|")}
+                listed=set(counts)
+                for qid in sorted(expected-actual_visible):
+                    issue("error","runtime_elite_hidden",str(coverage_path),f"Quest {qid} is not eligible for display after TOC load")
+                for qid in sorted((actual_visible&listed)-expected):
+                    issue("error","runtime_out_of_scope_elite",str(coverage_path),f"Quest {qid} is visible despite its audit disposition")
+                coverage["runtime_visible_listed_count"]=len(actual_visible&listed)
+    # Legacy ID-less seeds are research notes, not confirmed coverage.
+    seed_src=(root/"Data.lua").read_text(encoding="utf-8")
+    for line in seed_src.splitlines():
+        if re.match(r"\s*\{zone=",line) and "elite=true" in line and not re.search(r"\bid\s*=\s*\d+",line):
+            issue("review","idless_seed_requires_resolution","Data.lua",line.strip().split("name=",1)[-1].split(",")[0])
     if args.source_dir:
         qpath=args.source_dir/"QuestDB.lua"
         npath=args.source_dir/"NpcDB.lua"
@@ -149,7 +223,7 @@ def main():
             "loaded_lua_files":len(loaded),"records_parsed":len(records),
             "unique_quest_ids":len(ids),"verified_elite_ledger_entries":len(verified_elite),"curated_zone_records":sum(r["file"].startswith("Zones/") for r in records),"provisional_seed_records":sum(not r["file"].startswith("Zones/") for r in records),"allowlist_entries":len(allow),
             "allowlist_unique":len(set(allow)),"chain_only_allowlist_ids":chain_only_allowlist,"chain_ids_detected":len(chainids),
-            "issues_by_code":dict(collections.Counter(i["code"] for i in issues)),
+            "elite_listing_coverage":coverage,"issues_by_code":dict(collections.Counter(i["code"] for i in issues)),
             "issues":issues}
     args.output.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in result.items() if k!="issues"},indent=2))
